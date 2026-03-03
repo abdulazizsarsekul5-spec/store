@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% load i18n product_extras %}
+
+{% block title %}{% trans "Checkout" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">{% trans "Checkout" %}</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'cart:cart' %}">{% trans "Cart" %}</a></li>
+        <li class="breadcrumb-item active text-white">{% trans "Checkout" %}</li>
+    </ol>
+</div>
+
+<section class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-7">
+            <h3 class="mb-3">{% trans "Delivery details" %}</h3>
+            <form method="post" class="border rounded p-4 bg-light">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                {% endif %}
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label for="{{ form.city.id_for_label }}" class="form-label">{{ form.city.label }}</label>
+                        {{ form.city }}
+                        {% if form.city.errors %}<div class="text-danger small mt-1">{{ form.city.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="col-12">
+                        <label for="{{ form.street.id_for_label }}" class="form-label">{{ form.street.label }}</label>
+                        {{ form.street }}
+                        {% if form.street.errors %}<div class="text-danger small mt-1">{{ form.street.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="col-md-4">
+                        <label for="{{ form.house.id_for_label }}" class="form-label">{{ form.house.label }}</label>
+                        {{ form.house }}
+                        {% if form.house.errors %}<div class="text-danger small mt-1">{{ form.house.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="col-md-4">
+                        <label for="{{ form.apartment.id_for_label }}" class="form-label">{{ form.apartment.label }}</label>
+                        {{ form.apartment }}
+                        {% if form.apartment.errors %}<div class="text-danger small mt-1">{{ form.apartment.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="col-md-4">
+                        <label for="{{ form.postal_code.id_for_label }}" class="form-label">{{ form.postal_code.label }}</label>
+                        {{ form.postal_code }}
+                        {% if form.postal_code.errors %}<div class="text-danger small mt-1">{{ form.postal_code.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="{{ form.phone.id_for_label }}" class="form-label">{{ form.phone.label }}</label>
+                        {{ form.phone }}
+                        {% if form.phone.errors %}<div class="text-danger small mt-1">{{ form.phone.errors|striptags }}</div>{% endif %}
+                    </div>
+                    <div class="col-12">
+                        <label for="{{ form.comment.id_for_label }}" class="form-label">{{ form.comment.label }}</label>
+                        {{ form.comment }}
+                        {% if form.comment.errors %}<div class="text-danger small mt-1">{{ form.comment.errors|striptags }}</div>{% endif %}
+                    </div>
+                </div>
+
+                <hr class="my-4">
+                <h4 class="h6 mb-3">{% trans "Payment method" %}</h4>
+                <div class="mb-3">
+                    <label for="{{ form.payment_method.id_for_label }}" class="form-label">{{ form.payment_method.label }}</label>
+                    {{ form.payment_method }}
+                    {% if form.payment_method.errors %}<div class="text-danger small mt-1">{{ form.payment_method.errors|striptags }}</div>{% endif %}
+                </div>
+
+                {% with selected_method=form.payment_method.value %}
+                <div id="cardFields" class="{% if selected_method != 'card' and not form.card_name.errors and not form.card_number.errors and not form.card_expiry.errors and not form.card_cvc.errors %}d-none{% endif %}">
+                    <div class="border rounded p-3 mb-3 bg-white">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <strong>{% trans "Card details" %}</strong>
+                            <small class="text-muted">{% trans "Secure payment" %}</small>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="{{ form.card_name.id_for_label }}" class="form-label">{{ form.card_name.label }}</label>
+                                {{ form.card_name }}
+                                {% if form.card_name.errors %}<div class="text-danger small mt-1">{{ form.card_name.errors|striptags }}</div>{% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ form.card_number.id_for_label }}" class="form-label">{{ form.card_number.label }}</label>
+                                {{ form.card_number }}
+                                {% if form.card_number.errors %}<div class="text-danger small mt-1">{{ form.card_number.errors|striptags }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.card_expiry.id_for_label }}" class="form-label">{{ form.card_expiry.label }}</label>
+                                {{ form.card_expiry }}
+                                {% if form.card_expiry.errors %}<div class="text-danger small mt-1">{{ form.card_expiry.errors|striptags }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.card_cvc.id_for_label }}" class="form-label">{{ form.card_cvc.label }}</label>
+                                {{ form.card_cvc }}
+                                {% if form.card_cvc.errors %}<div class="text-danger small mt-1">{{ form.card_cvc.errors|striptags }}</div>{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endwith %}
+
+                <button type="submit" class="btn btn-primary px-4">{% trans "Place order" %}</button>
+            </form>
+        </div>
+
+        <div class="col-lg-5">
+            <h3 class="mb-3">{% trans "Order summary" %}</h3>
+            <div class="border rounded p-4 bg-light">
+                <ul class="list-unstyled mb-3">
+                    {% for item in cart_items %}
+                        <li class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <div>{{ item.product.name }}</div>
+                                <small class="text-muted">{{ item.quantity }} x {{ item.unit_price|format_price:currency }}</small>
+                            </div>
+                            <strong>{{ item.line_total|format_price:currency }}</strong>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <hr>
+                <p class="mb-1"><strong>{% trans "Items" %}:</strong> {{ items_count }}</p>
+                <p class="mb-0"><strong>{% trans "Subtotal" %}:</strong> {{ subtotal_display }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        var methodSelect = document.getElementById("{{ form.payment_method.id_for_label }}");
+        var cardFields = document.getElementById("cardFields");
+        if (!methodSelect || !cardFields) return;
+
+        var toggle = function () {
+            if (methodSelect.value === "card") {
+                cardFields.classList.remove("d-none");
+            } else {
+                cardFields.classList.add("d-none");
+            }
+        };
+
+        methodSelect.addEventListener("change", toggle);
+        toggle();
+    })();
+</script>
+{% endblock %}

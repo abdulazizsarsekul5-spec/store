@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My Watchlist" %} - TechnoHub{% endblock %}
+
+{% block extra_head %}
+<style>
+    .watchlist-page {
+        --wl-ink: #1f2937;
+        --wl-muted: #6b7280;
+        --wl-accent: #f28b00;
+        --wl-accent-dark: #d35400;
+        --wl-card: #ffffff;
+        --wl-surface: #fff6ea;
+        --wl-border: #f1e2cf;
+        background: linear-gradient(180deg, rgba(255, 243, 224, 0.7), rgba(255, 255, 255, 0.9));
+        padding: 48px 0 64px;
+    }
+
+    .watchlist-shell {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .watchlist-hero {
+        background: var(--wl-card);
+        border-radius: 24px;
+        padding: 28px 32px;
+        border: 1px solid var(--wl-border);
+        box-shadow: 0 18px 40px rgba(17, 24, 39, 0.08);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 24px;
+    }
+
+    .watchlist-hero::before {
+        content: "";
+        position: absolute;
+        inset: -40% auto auto -10%;
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(circle, rgba(242, 139, 0, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+        pointer-events: none;
+    }
+
+    .watchlist-hero h1 {
+        font-family: "Roboto", sans-serif;
+        font-weight: 700;
+        color: var(--wl-ink);
+        margin-bottom: 8px;
+    }
+
+    .watchlist-hero p {
+        color: var(--wl-muted);
+        margin-bottom: 0;
+    }
+
+    .watchlist-meta {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .watchlist-chip {
+        background: rgba(242, 139, 0, 0.12);
+        color: var(--wl-accent-dark);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .watchlist-toolbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 16px;
+        margin-bottom: 24px;
+        align-items: stretch;
+    }
+
+    .watchlist-filters {
+        background: var(--wl-card);
+        border-radius: 20px;
+        border: 1px solid var(--wl-border);
+        padding: 18px 22px;
+        display: grid;
+        gap: 12px;
+    }
+
+    .watchlist-filters label {
+        font-weight: 600;
+        color: var(--wl-ink);
+    }
+
+    .watchlist-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .watchlist-legend {
+        background: var(--wl-card);
+        border-radius: 20px;
+        border: 1px solid var(--wl-border);
+        padding: 18px 20px;
+        display: grid;
+        gap: 8px;
+        min-width: 220px;
+    }
+
+    .legend-title {
+        font-weight: 600;
+        color: var(--wl-ink);
+    }
+
+    .legend-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border: 1px solid transparent;
+    }
+
+    .status-planned { background: #fde7c5; color: #b45309; border-color: #fbd59a; }
+    .status-watching { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
+    .status-completed { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+    .status-dropped { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+    .watchlist-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+    }
+
+    .watchlist-card {
+        background: var(--wl-card);
+        border-radius: 18px;
+        border: 1px solid var(--wl-border);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: 0 12px 30px rgba(17, 24, 39, 0.08);
+        animation: rise 0.4s ease both;
+        animation-delay: calc(var(--delay) * 60ms);
+    }
+
+    .watchlist-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0;
+        color: var(--wl-ink);
+    }
+
+    .watchlist-card a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .watchlist-card a:hover {
+        color: var(--wl-accent);
+    }
+
+    .watchlist-card .meta {
+        color: var(--wl-muted);
+        font-size: 0.9rem;
+    }
+
+    .watchlist-card .actions {
+        display: grid;
+        gap: 10px;
+    }
+
+    .watchlist-card select.form-select {
+        border-radius: 12px;
+    }
+
+    .watchlist-empty {
+        background: var(--wl-card);
+        border-radius: 18px;
+        border: 1px dashed var(--wl-border);
+        padding: 32px;
+        text-align: center;
+        color: var(--wl-muted);
+    }
+
+    .watchlist-empty h3 {
+        color: var(--wl-ink);
+        margin-bottom: 8px;
+    }
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 992px) {
+        .watchlist-toolbar {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .watchlist-card {
+            animation: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="watchlist-page">
+    <div class="watchlist-shell">
+        <div class="watchlist-hero">
+            <h1>{% trans "My Watchlist" %}</h1>
+            <p>{% trans "Keep track of movies you want to watch and update their status as you go." %}</p>
+            <div class="watchlist-meta">
+                <span class="watchlist-chip">{% trans "Total items" %}: {{ watchlist_items|length }}</span>
+                <span class="watchlist-chip">{% trans "Quick filters" %}</span>
+            </div>
+        </div>
+
+        <div class="watchlist-toolbar">
+            <form method="get" class="watchlist-filters">
+                <label for="status-filter">{% trans "Filter by status" %}</label>
+                <select id="status-filter" name="status" class="form-select">
+                    <option value="">{% trans "All statuses" %}</option>
+                    {% for value, label in status_choices %}
+                        <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <div class="watchlist-actions">
+                    <button type="submit" class="btn btn-primary">{% trans "Apply filter" %}</button>
+                    <a href="{% url 'watchlist:index' %}" class="btn btn-outline-secondary">{% trans "Reset filter" %}</a>
+                </div>
+            </form>
+
+            <div class="watchlist-legend">
+                <div class="legend-title">{% trans "Status legend" %}</div>
+                <div class="legend-list">
+                    {% for value, label in status_choices %}
+                        <span class="status-badge status-{{ value }}">{{ label }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="watchlist-grid">
+            {% for item in watchlist_items %}
+                <article class="watchlist-card" style="--delay: {{ forloop.counter0 }};">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <h3><a href="{% url 'movies:detail' item.movie.slug %}">{{ item.movie.title }}</a></h3>
+                        <span class="status-badge status-{{ item.status }}">{{ item.get_status_display }}</span>
+                    </div>
+                    <div class="meta">{% trans "Updated" %}: {{ item.updated_at|date:"Y-m-d H:i" }}</div>
+
+                    <div class="actions">
+                        <form method="post" action="{% url 'watchlist:set_status' item.movie.slug %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <label for="status-{{ item.id }}" class="form-label mb-1">{% trans "Change status" %}</label>
+                            <select id="status-{{ item.id }}" name="status" class="form-select mb-2">
+                                {% for value, label in status_choices %}
+                                    <option value="{{ value }}" {% if item.status == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit" class="btn btn-outline-primary w-100">{% trans "Update status" %}</button>
+                        </form>
+
+                        <form method="post" action="{% url 'watchlist:toggle' item.movie.slug %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" class="btn btn-danger w-100">{% trans "Remove from watchlist" %}</button>
+                        </form>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="watchlist-empty">
+                    <h3>{% trans "Your watchlist is empty." %}</h3>
+                    <p>{% trans "Add movies from the catalog to start tracking what you want to watch." %}</p>
+                    <a class="btn btn-primary" href="{% url 'movies:index' %}">{% trans "Browse movies" %}</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

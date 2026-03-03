@@ -1,0 +1,31 @@
+﻿{% load static i18n product_extras %}
+<div class="products-mini-item border h-100">
+    <div class="row g-0 h-100">
+        <div class="col-5">
+            <div class="products-mini-img border-end h-100">
+                {% with image=product.primary_image %}
+                    {% if image and image.image %}
+                        <img src="{{ image.image.url }}" class="img-fluid w-100 h-100" alt="{{ image.alt_text|default:product.name }}">
+                    {% elif product.legacy_image %}
+                        <img src="{% static product.legacy_image %}" class="img-fluid w-100 h-100" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static 'img/placeholder-product.png' %}" class="img-fluid w-100 h-100" alt="{{ product.name }}">
+                    {% endif %}
+                {% endwith %}
+                <div class="products-mini-icon rounded-circle bg-primary">
+                    <a href="{% url 'products:single_detail' product.slug %}"><i class="fa fa-eye fa-1x text-white"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-7">
+            <div class="products-mini-content p-3">
+                <a href="{% url 'products:shop' %}?brand={{ product.brand.slug }}" class="d-block mb-2">{{ product.brand.name }}</a>
+                <a href="{% url 'products:single_detail' product.slug %}" class="d-block h5">{{ product.name }}</a>
+                {% if product.old_price %}
+                    <del class="me-2 fs-6">{{ product.old_price|format_price:currency }}</del>
+                {% endif %}
+                <span class="text-primary fs-6">{{ product.price|format_price:currency }}</span>
+            </div>
+        </div>
+    </div>
+</div>

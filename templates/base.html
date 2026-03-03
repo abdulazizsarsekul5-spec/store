@@ -1,0 +1,653 @@
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'kk' }}">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}TechnoHub{% endblock %}</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+    <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link href="{% static 'festava/css/bootstrap-icons.css' %}" rel="stylesheet">
+
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+    <style>
+        .nav-bar .navbar .navbar-nav .nav-link {
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            margin: 6px 6px 6px 0;
+            background: rgba(17, 24, 39, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff !important;
+            font-weight: 600;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.16);
+            transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            text-decoration: none;
+        }
+
+        .nav-bar .navbar .navbar-nav .nav-link.active,
+        .nav-bar .navbar .navbar-nav .nav-link:hover {
+            color: #ffffff !important;
+            background: rgba(17, 24, 39, 0.32);
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        .nav-bar .navbar .navbar-nav .dropdown-toggle.active {
+            color: #ffffff !important;
+            background: rgba(17, 24, 39, 0.32);
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar .nav-item .nav-link.dropdown-toggle::after {
+            margin-left: 8px;
+            font-size: 0.85rem;
+        }
+
+        .navbar .dropdown-item.active {
+            color: #d35400 !important;
+            background: #fff3e0;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .dropdown > .btn.btn-link.dropdown-toggle,
+        .navbar .nav-item.dropdown > .btn.btn-link.nav-link.dropdown-toggle {
+            color: inherit;
+        }
+
+        .dropdown > .btn.btn-link.dropdown-toggle:hover,
+        .dropdown > .btn.btn-link.dropdown-toggle:focus,
+        .navbar .nav-item.dropdown > .btn.btn-link.nav-link.dropdown-toggle:hover,
+        .navbar .nav-item.dropdown > .btn.btn-link.nav-link.dropdown-toggle:focus {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            z-index: 1100;
+            background: #111827;
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: 12px;
+            color: #ffffff;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        [role="button"]:focus-visible {
+            outline: 2px solid #ff6a00;
+            outline-offset: 2px;
+        }
+
+        .theme-toggle-btn {
+            border: 1px solid #d1d5db;
+            background: #ffffff;
+            color: #374151;
+            border-radius: 999px;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .theme-toggle-btn:focus-visible {
+            outline: 2px solid #ff6a00;
+            outline-offset: 2px;
+        }
+
+        .theme-toggle-btn .theme-icon-light {
+            display: none;
+        }
+
+        .theme-toggle-btn .theme-icon-dark {
+            display: inline-block;
+        }
+
+        body.theme-dark {
+            background-color: #0f172a !important;
+            color: #e5e7eb !important;
+        }
+
+        body.theme-dark .bg-light,
+        body.theme-dark .container-fluid.bg-light {
+            background-color: #111827 !important;
+        }
+
+        body.theme-dark .text-dark {
+            color: #e5e7eb !important;
+        }
+
+        body.theme-dark .text-muted {
+            color: #9ca3af !important;
+        }
+
+        body.theme-dark .border,
+        body.theme-dark .border-top,
+        body.theme-dark .border-bottom,
+        body.theme-dark .border-start,
+        body.theme-dark .border-end {
+            border-color: #374151 !important;
+        }
+
+        body.theme-dark .dropdown-menu,
+        body.theme-dark .rounded,
+        body.theme-dark .form-control,
+        body.theme-dark .form-select,
+        body.theme-dark .input-group-text {
+            background-color: #1f2937 !important;
+            color: #e5e7eb !important;
+        }
+
+        body.theme-dark .container-fluid.px-5.d-none.border-bottom.d-lg-block,
+        body.theme-dark .container-fluid.px-5.py-4.d-none.d-lg-block {
+            background-color: #0b1220 !important;
+        }
+
+        body.theme-dark .footer,
+        body.theme-dark .copyright {
+            background-color: #0b1220 !important;
+        }
+
+        body.theme-dark .theme-toggle-btn {
+            border-color: #4b5563;
+            background: #1f2937;
+            color: #f59e0b;
+        }
+
+        body.theme-dark .footer a,
+        body.theme-dark .copyright a,
+        body.theme-dark .footer .text-white,
+        body.theme-dark .copyright .text-white {
+            color: #e5e7eb !important;
+        }
+
+        body.theme-dark .theme-toggle-btn .theme-icon-light {
+            display: inline-block;
+        }
+
+        body.theme-dark .theme-toggle-btn .theme-icon-dark {
+            display: none;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+{% with current_ns=request.resolver_match.namespace|default:'' current_url=request.resolver_match.url_name|default:'' current_path=request.path|default:'' %}
+    <a href="#main-content" class="skip-link">{% trans "Skip to content" %}</a>
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">{% trans "Loading..." %}</span>
+        </div>
+    </div>
+
+    <header id="site-header">
+    <div class="container-fluid px-5 d-none border-bottom d-lg-block">
+        <div class="row gx-0 align-items-center">
+            <div class="col-lg-4 text-center text-lg-start mb-lg-0">
+                <div class="d-inline-flex align-items-center" style="height: 45px;">
+                    <a href="{% url 'pages:contact' %}" class="text-muted me-2">{% trans "Help" %}</a><small> / </small>
+                    <a href="{% url 'pages:contact' %}" class="text-muted mx-2">{% trans "Support" %}</a><small> / </small>
+                    <a href="{% url 'pages:contact' %}" class="text-muted ms-2">{% trans "Contact" %}</a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center d-flex align-items-center justify-content-center">
+                <small class="text-dark">{% trans "Call Us:" %}</small>
+                <a href="tel:+87077067615" class="text-muted ms-1">87077067615</a>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end">
+                <div class="d-inline-flex align-items-center" style="height: 45px;">
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-link dropdown-toggle text-muted me-2 p-0 border-0 text-decoration-none" data-bs-toggle="dropdown"><small>{{ current_currency }}</small></button>
+                        <div class="dropdown-menu rounded">
+                            <a href="{{ currency_switch_urls.USD }}" class="dropdown-item {% if current_currency == 'USD' %}active{% endif %}">USD</a>
+                            <a href="{{ currency_switch_urls.KZT }}" class="dropdown-item {% if current_currency == 'KZT' %}active{% endif %}">KZT</a>
+                            <a href="{{ currency_switch_urls.RUB }}" class="dropdown-item {% if current_currency == 'RUB' %}active{% endif %}">RUB</a>
+                        </div>
+                    </div>
+                    <div class="dropdown" data-no-translate="true">
+                        <button type="button" class="btn btn-link dropdown-toggle text-muted mx-2 p-0 border-0 text-decoration-none" data-bs-toggle="dropdown">
+                            <small class="language-current">
+                                {% if LANGUAGE_CODE == 'kk' %}{% trans "Kazakh" %}{% elif LANGUAGE_CODE == 'ru' %}{% trans "Russian" %}{% else %}{% trans "English" %}{% endif %}
+                            </small>
+                        </button>
+                        <div class="dropdown-menu rounded">
+                            <form action="{% url 'set_language' %}" method="post" class="px-3 py-1">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ language_switch_next }}">
+                                <button type="submit" name="language" value="kk" class="dropdown-item border-0 bg-transparent p-0 text-start">{% trans "Kazakh" %}</button>
+                            </form>
+                            <form action="{% url 'set_language' %}" method="post" class="px-3 py-1">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ language_switch_next }}">
+                                <button type="submit" name="language" value="ru" class="dropdown-item border-0 bg-transparent p-0 text-start">{% trans "Russian" %}</button>
+                            </form>
+                            <form action="{% url 'set_language' %}" method="post" class="px-3 py-1">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ language_switch_next }}">
+                                <button type="submit" name="language" value="en" class="dropdown-item border-0 bg-transparent p-0 text-start">English</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-link dropdown-toggle text-muted ms-2 p-0 border-0 text-decoration-none" data-bs-toggle="dropdown"><small><i class="fa fa-home me-2"></i>{% trans "My Dashboard" %}</small></button>
+                        <div class="dropdown-menu rounded">
+                            {% if user.is_authenticated %}
+                                <a href="{% url 'users:profile' %}" class="dropdown-item">{% trans "My Account" %}</a>
+                                <a href="{% url 'orders:index' %}" class="dropdown-item">{% trans "My Orders" %}</a>
+                                <a href="{% url 'products:wishlist' %}" class="dropdown-item">{% trans "Favorites" %}</a>
+                                <a href="{% url 'watchlist:index' %}" class="dropdown-item">{% trans "Watchlist" %}</a>
+                                {% if is_admin %}
+                                    <a href="{% url 'dashboard:index' %}" class="dropdown-item">{% trans "Dashboard" %}</a>
+                                {% endif %}
+                                {% if is_manager %}
+                                    <a href="{% url 'products:manage_list' %}" class="dropdown-item">{% trans "Manage Products" %}</a>
+                                {% endif %}
+                                <form method="post" action="{% url 'users:logout' %}" class="px-3 py-1">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    <button type="submit" class="dropdown-item border-0 bg-transparent p-0 text-start">{% trans "Log Out" %}</button>
+                                </form>
+                            {% else %}
+                                <a href="{% url 'users:login' %}?next={{ request.get_full_path|urlencode }}" class="dropdown-item">{% trans "Login" %}</a>
+                                <a href="{% url 'users:register' %}" class="dropdown-item">{% trans "Register" %}</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-5 py-4 d-none d-lg-block">
+        <div class="row gx-0 align-items-center text-center">
+            <div class="col-md-4 col-lg-3 text-center text-lg-start">
+                <div class="d-inline-flex align-items-center">
+                    <a href="{% url 'core:home' %}" class="navbar-brand p-0">
+                        <h1 class="display-5 text-primary m-0"><i class="fas fa-shopping-bag text-secondary me-2"></i>TechnoHub</h1>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-6 text-center">
+                <div class="position-relative ps-4">
+                    <form method="get" action="{% url 'products:shop' %}" class="d-flex border rounded-pill">
+                        <input class="form-control border-0 rounded-pill w-100 py-3" type="text" name="q" placeholder="{% trans 'Search Looking For?' %}">
+                        <button type="submit" class="btn btn-primary rounded-pill py-3 px-5" style="border: 0;"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3 text-center text-lg-end">
+                <div class="d-inline-flex align-items-center">
+                    {% if is_admin %}
+                        <a href="{% url 'dashboard:index' %}" class="text-muted d-flex align-items-center justify-content-center me-3"><span class="rounded-circle btn-md-square border"><i class="fas fa-random"></i></span></a>
+                    {% endif %}
+                    <a href="{% url 'reviews:index' %}" class="text-muted d-flex align-items-center justify-content-center me-3"><span class="rounded-circle btn-md-square border"><i class="fas fa-heart"></i></span></a>
+                    <a href="{% url 'cart:cart' %}" class="text-muted d-flex align-items-center justify-content-center"><span class="rounded-circle btn-md-square border"><i class="fas fa-shopping-cart"></i></span><span class="text-dark ms-2">{{ cart_total_display }}</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid nav-bar p-0">
+        <div class="row gx-0 bg-primary px-5 align-items-center">
+            <div class="col-lg-3 d-none d-lg-block">
+                <nav class="navbar navbar-light position-relative" style="width: 250px;" aria-label="{% trans 'Main navigation' %}">
+                    <button class="navbar-toggler border-0 fs-4 w-100 px-0 text-start" type="button" data-bs-toggle="collapse" data-bs-target="#allCat">
+                        <h4 class="m-0"><i class="fa fa-bars me-2"></i>{% trans "All Categories" %}</h4>
+                    </button>
+                    <div class="collapse navbar-collapse rounded-bottom" id="allCat">
+                        <div class="navbar-nav ms-auto py-0">
+                            <ul class="list-unstyled categories-bars">
+                                <li>
+                                    <div class="categories-bars-item">
+                                        <a href="{% url 'products:shop' %}?category=accessories">{% trans "Accessories" %}</a>
+                                        <span>({{ global_category_counts.accessories }})</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="categories-bars-item">
+                                        <a href="{% url 'products:shop' %}?category=electronics">{% trans "Electronics & Computer" %}</a>
+                                        <span>({{ global_category_counts.electronics }})</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="categories-bars-item">
+                                        <a href="{% url 'products:shop' %}?category=laptops">{% trans "Laptops & Desktops" %}</a>
+                                        <span>({{ global_category_counts.laptops }})</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="categories-bars-item">
+                                        <a href="{% url 'products:shop' %}?category=mobiles">{% trans "Mobiles & Tablets" %}</a>
+                                        <span>({{ global_category_counts.mobiles }})</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="categories-bars-item">
+                                        <a href="{% url 'products:shop' %}?category=smart">{% trans "SmartPhone & Smart TV" %}</a>
+                                        <span>({{ global_category_counts.smart }})</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+            <div class="col-12 col-lg-9">
+                <nav class="navbar navbar-expand-lg navbar-light bg-primary" aria-label="{% trans 'Main navigation' %}">
+                    <a href="{% url 'core:home' %}" class="navbar-brand d-block d-lg-none">
+                        <h1 class="display-5 text-secondary m-0"><i class="fas fa-shopping-bag text-white me-2"></i>TechnoHub</h1>
+                    </a>
+                    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="fa fa-bars fa-1x"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+                        <div class="navbar-nav ms-auto py-0">
+                            <a href="{% url 'core:home' %}" class="nav-item nav-link {% if current_ns == 'core' and current_url == 'home' or current_path == '/' or current_path == '/ru/' or current_path == '/en/' %}active{% endif %}" {% if current_ns == 'core' and current_url == 'home' or current_path == '/' or current_path == '/ru/' or current_path == '/en/' %}aria-current="page"{% endif %}>{% trans "Home" %}</a>
+                            <a href="{% url 'products:shop' %}" class="nav-item nav-link {% if current_ns == 'products' and current_url == 'shop' or current_ns == 'products' and current_url == 'brands' or '/shop/' in current_path or '/brands/' in current_path %}active{% endif %}" {% if current_ns == 'products' and current_url == 'shop' or current_ns == 'products' and current_url == 'brands' or '/shop/' in current_path or '/brands/' in current_path %}aria-current="page"{% endif %}>{% trans "Shop" %}</a>
+                            <a href="{% url 'products:single' %}" class="nav-item nav-link {% if current_ns == 'products' and current_url == 'single' or '/single/' in current_path %}active{% endif %}" {% if current_ns == 'products' and current_url == 'single' or '/single/' in current_path %}aria-current="page"{% endif %}>{% trans "Single Page" %}</a>
+                            <div class="nav-item dropdown">
+                                <button type="button" class="btn btn-link nav-link nav-pages-toggle dropdown-toggle text-decoration-none {% if current_ns == 'pages' and current_url == 'bestseller' or current_ns == 'pages' and current_url == 'error_404_preview' or current_ns == 'pages' and current_url == 'contact' or current_ns == 'cart' or current_ns == 'orders' or '/bestseller/' in current_path or '/cart/' in current_path or '/cheackout/' in current_path or '/checkout/' in current_path or '/404/' in current_path or '/contact/' in current_path %}active{% endif %}" data-bs-toggle="dropdown">{% trans "Pages" %}</button>
+                                <div class="dropdown-menu m-0">
+                                    <a href="{% url 'pages:bestseller' %}" class="dropdown-item {% if current_ns == 'pages' and current_url == 'bestseller' or '/bestseller/' in current_path %}active{% endif %}">{% trans "Bestseller" %}</a>
+                                    <a href="{% url 'cart:cart' %}" class="dropdown-item {% if current_ns == 'cart' or '/cart/' in current_path %}active{% endif %}">{% trans "Cart Page" %}</a>
+                                    <a href="{% url 'orders:checkout' %}" class="dropdown-item {% if current_ns == 'orders' and current_url == 'checkout' or current_ns == 'orders' and current_url == 'cheackout' or '/checkout/' in current_path or '/cheackout/' in current_path %}active{% endif %}">{% trans "Cheackout" %}</a>
+                                    <a href="{% url 'pages:error_404_preview' %}" class="dropdown-item {% if current_ns == 'pages' and current_url == 'error_404_preview' or '/404/' in current_path %}active{% endif %}">{% trans "404 Page" %}</a>
+                                    <a href="{% url 'pages:contact' %}" class="dropdown-item {% if current_ns == 'pages' and current_url == 'contact' or '/contact/' in current_path %}active{% endif %}">{% trans "Contact" %}</a>
+                                </div>
+                            </div>
+                            {% if user.is_authenticated %}
+                                <a href="{% url 'users:profile' %}" class="nav-item nav-link {% if current_ns == 'users' %}active{% endif %}" {% if current_ns == 'users' %}aria-current="page"{% endif %}>{% trans "Profile" %}</a>
+                            {% else %}
+                                <a href="{% url 'users:login' %}" class="nav-item nav-link {% if current_ns == 'users' %}active{% endif %}" {% if current_ns == 'users' %}aria-current="page"{% endif %}>{% trans "Login" %}</a>
+                            {% endif %}
+                            <div class="nav-item d-flex align-items-center mb-3 mb-lg-0">
+                                <button
+                                    type="button"
+                                    id="themeToggleBtn"
+                                    class="theme-toggle-btn ms-lg-2"
+                                    aria-label="{% trans 'Dark mode' %}"
+                                    title="{% trans 'Dark mode' %}"
+                                    data-dark-label="{% trans 'Dark mode' %}"
+                                    data-light-label="{% trans 'Light mode' %}"
+                                >
+                                    <i class="bi bi-moon-stars-fill theme-icon-dark" aria-hidden="true"></i>
+                                    <i class="bi bi-sun-fill theme-icon-light" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="nav-item dropdown d-block d-lg-none mb-3">
+                                <button type="button" class="btn btn-link nav-link dropdown-toggle p-0 border-0 text-decoration-none" data-bs-toggle="dropdown">{% trans "All Category" %}</button>
+                                <div class="dropdown-menu m-0">
+                                    <ul class="list-unstyled categories-bars">
+                                        <li>
+                                            <div class="categories-bars-item">
+                                                <a href="{% url 'products:shop' %}?category=accessories">{% trans "Accessories" %}</a>
+                                                <span>({{ global_category_counts.accessories }})</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="categories-bars-item">
+                                                <a href="{% url 'products:shop' %}?category=electronics">{% trans "Electronics & Computer" %}</a>
+                                                <span>({{ global_category_counts.electronics }})</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="categories-bars-item">
+                                                <a href="{% url 'products:shop' %}?category=laptops">{% trans "Laptops & Desktops" %}</a>
+                                                <span>({{ global_category_counts.laptops }})</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="categories-bars-item">
+                                                <a href="{% url 'products:shop' %}?category=mobiles">{% trans "Mobiles & Tablets" %}</a>
+                                                <span>({{ global_category_counts.mobiles }})</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="categories-bars-item">
+                                                <a href="{% url 'products:shop' %}?category=smart">{% trans "SmartPhone & Smart TV" %}</a>
+                                                <span>({{ global_category_counts.smart }})</span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="tel:+87077067615" class="btn btn-secondary rounded-pill py-2 px-4 px-lg-3 mb-3 mb-md-3 mb-lg-0"><i class="fa fa-mobile-alt me-2"></i>87077067615</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+    {% if messages %}
+        <div class="container pt-3">
+            {% for message in messages %}
+                <div class="alert alert-info mb-2">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+    </main>
+
+    <footer id="site-footer">
+    <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+        <div class="container py-5">
+            <div class="row g-4 rounded mb-5" style="background: rgba(255, 255, 255, .03);">
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="rounded p-4">
+                        <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mb-4" style="width: 70px; height: 70px;">
+                            <i class="fas fa-map-marker-alt fa-2x text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white">{% trans "Address" %}</h4>
+                            <p class="mb-2">Almaty Satbayev 20</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="rounded p-4">
+                        <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mb-4" style="width: 70px; height: 70px;">
+                            <i class="fas fa-envelope fa-2x text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white">{% trans "Mail Us" %}</h4>
+                            <p class="mb-2">techkoldau@mail.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="rounded p-4">
+                        <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mb-4" style="width: 70px; height: 70px;">
+                            <i class="fa fa-phone-alt fa-2x text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white">{% trans "Telephone" %}</h4>
+                            <p class="mb-2">87077067615</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="rounded p-4">
+                        <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mb-4" style="width: 70px; height: 70px;">
+                            <i class="fab fa-firefox-browser fa-2x text-primary"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white">techkoldau@mail.com</h4>
+                            <p class="mb-2">87077067615</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-5">
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="footer-item d-flex flex-column">
+                        <div class="footer-item">
+                            <h4 class="text-primary mb-4">{% trans "Newsletter" %}</h4>
+                            <p class="mb-3">{% trans "Subscribe to get new offers and updates from TechnoHub." %}</p>
+                            <form method="post" action="{% url 'marketing:subscribe' %}" class="position-relative mx-auto rounded-pill">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <input class="form-control rounded-pill w-100 py-3 ps-4 pe-5" type="email" name="email" required placeholder="{% trans 'Enter your email' %}">
+                                <button type="submit" class="btn btn-primary rounded-pill position-absolute top-0 end-0 py-2 mt-2 me-2">{% trans "SignUp" %}</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="footer-item d-flex flex-column">
+                        <h4 class="text-primary mb-4">{% trans "Customer Service" %}</h4>
+                        <a href="{% url 'pages:contact' %}"><i class="fas fa-angle-right me-2"></i>{% trans "Contact Us" %}</a>
+                        <a href="{% url 'orders:checkout' %}"><i class="fas fa-angle-right me-2"></i>{% trans "Cheackout" %}</a>
+                        <a href="{% url 'cart:cart' %}"><i class="fas fa-angle-right me-2"></i>{% trans "Cart Page" %}</a>
+                        <a href="{% url 'users:profile' %}"><i class="fas fa-angle-right me-2"></i>{% trans "My Account" %}</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="footer-item d-flex flex-column">
+                        <h4 class="text-primary mb-4">{% trans "Information" %}</h4>
+                        <a href="{% url 'pages:bestseller' %}"><i class="fas fa-angle-right me-2"></i>{% trans "Bestseller" %}</a>
+                        <a href="{% url 'products:shop' %}"><i class="fas fa-angle-right me-2"></i>{% trans "Shop" %}</a>
+                        <a href="{% url 'products:brands' %}"><i class="fas fa-angle-right me-2"></i>{% trans "Brands" %}</a>
+                        <a href="{% url 'products:single' %}"><i class="fas fa-angle-right me-2"></i>{% trans "Single Page" %}</a>
+                        <a href="{% url 'pages:error_404_preview' %}"><i class="fas fa-angle-right me-2"></i>{% trans "404 Page" %}</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="footer-item d-flex flex-column">
+                        <h4 class="text-primary mb-4">{% trans "Extras" %}</h4>
+                        <a href="{% url 'reviews:index' %}"><i class="fas fa-angle-right me-2"></i>{% trans "Reviews" %}</a>
+                        <a href="{% url 'payments:index' %}"><i class="fas fa-angle-right me-2"></i>{% trans "Payments" %}</a>
+                        <a href="{% url 'marketing:index' %}"><i class="fas fa-angle-right me-2"></i>{% trans "Marketing" %}</a>
+                        <a href="{% url 'api:index' %}"><i class="fas fa-angle-right me-2"></i>{% trans "API" %}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </footer>
+
+    <div class="container-fluid copyright py-4">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-md-0">
+                    <span class="text-white"><a href="{% url 'core:home' %}" class="border-bottom text-white"><i class="fas fa-copyright text-light me-2"></i>TechnoHub</a>, {% trans "All right reserved." %}</span>
+                </div>
+                <div class="col-md-6 text-center text-md-end text-white">
+                    TechnoHub Team
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script>
+        (function () {
+            var storageKey = "technohub-theme";
+            var darkClass = "theme-dark";
+            var toggleButton = document.getElementById("themeToggleBtn");
+
+            var applyTheme = function (theme) {
+                var isDark = theme === "dark";
+                document.body.classList.toggle(darkClass, isDark);
+                document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+
+                if (toggleButton) {
+                    var buttonLabel = isDark
+                        ? toggleButton.getAttribute("data-light-label")
+                        : toggleButton.getAttribute("data-dark-label");
+                    toggleButton.setAttribute("aria-label", buttonLabel || "");
+                    toggleButton.setAttribute("title", buttonLabel || "");
+                }
+            };
+
+            var readSavedTheme = function () {
+                try {
+                    return localStorage.getItem(storageKey);
+                } catch (error) {
+                    return null;
+                }
+            };
+
+            var saveTheme = function (theme) {
+                try {
+                    localStorage.setItem(storageKey, theme);
+                } catch (error) {
+                    // Ignore storage write errors (private mode, blocked storage).
+                }
+            };
+
+            var initialTheme = readSavedTheme();
+            if (initialTheme !== "dark" && initialTheme !== "light") {
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                initialTheme = prefersDark ? "dark" : "light";
+            }
+
+            applyTheme(initialTheme);
+
+            if (toggleButton) {
+                toggleButton.addEventListener("click", function () {
+                    var nextTheme = document.body.classList.contains(darkClass) ? "light" : "dark";
+                    applyTheme(nextTheme);
+                    saveTheme(nextTheme);
+                });
+            }
+        })();
+    </script>
+    <script>
+        window.TechnoHubRoutes = {
+            home: "{% url 'core:home' %}",
+            shop: "{% url 'products:shop' %}",
+            single: "{% url 'products:single' %}",
+            cart: "{% url 'cart:cart' %}",
+            checkout: "{% url 'orders:checkout' %}",
+            contact: "{% url 'pages:contact' %}",
+            favorites: "{% url 'products:wishlist' %}",
+            watchlist: "{% url 'watchlist:index' %}",
+            dashboard: "{% url 'dashboard:index' %}"
+        };
+    </script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+{% endwith %}
+</body>
+</html>
+

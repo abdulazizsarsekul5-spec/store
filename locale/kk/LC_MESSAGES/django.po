@@ -1,0 +1,784 @@
+﻿msgid ""
+msgstr ""
+"Project-Id-Version: TechnoHub\n"
+"POT-Creation-Date: 2026-02-24 00:00+0000\n"
+"PO-Revision-Date: 2026-02-24 00:00+0000\n"
+"Last-Translator: TechnoHub Team\n"
+"Language-Team: Kazakh\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "30 days money back guarantee!"
+msgstr "30 күн ішінде ақшаны қайтару кепілдігі!"
+
+msgid "404 Page"
+msgstr "404 беті"
+
+msgid "Accessories"
+msgstr "Аксессуарлар"
+
+msgid "Add To Cart"
+msgstr "Себетке қосу"
+
+msgid "Address"
+msgstr "Мекенжай"
+
+msgid "All Categories"
+msgstr "Барлық санаттар"
+
+msgid "All Category"
+msgstr "Барлық санат"
+
+msgid "All Products"
+msgstr "Барлық тауарлар"
+
+msgid "All right reserved."
+msgstr "Барлық құқықтар қорғалған."
+
+msgid "API"
+msgstr "API"
+
+msgid "Back Home"
+msgstr "Басты бетке қайту"
+
+msgid "Bestseller"
+msgstr "Хит сатылымдар"
+
+msgid "Bestseller Products"
+msgstr "Хит сатылым тауарлары"
+
+msgid "Call Us:"
+msgstr "Бізге қоңырау шалыңыз:"
+
+msgid "Cart Page"
+msgstr "Себет беті"
+
+msgid "Category 1"
+msgstr "1-санат"
+
+msgid "Category 2"
+msgstr "2-санат"
+
+msgid "Category 3"
+msgstr "3-санат"
+
+msgid "Category 4"
+msgstr "4-санат"
+
+msgid "Cheackout"
+msgstr "Төлем"
+
+msgid "Cheackout Page"
+msgstr "Төлем беті"
+
+msgid "Contact"
+msgstr "Байланыс"
+
+msgid "Contact Us"
+msgstr "Бізбен байланыс"
+
+msgid "Customer Service"
+msgstr "Клиенттерге қызмет"
+
+msgid "Dashboard"
+msgstr "Басқару панелі"
+
+msgid "Designed By"
+msgstr "Дизайн жасаған"
+
+msgid "Distributed By"
+msgstr "Таратқан"
+
+msgid "Electronics & Computer"
+msgstr "Электроника және компьютер"
+
+msgid "Enter your email"
+msgstr "Электронды поштаңызды енгізіңіз"
+
+msgid "Extras"
+msgstr "Қосымша"
+
+msgid "Free Return"
+msgstr "Тегін қайтару"
+
+msgid "Free return products in 30 days"
+msgstr "30 күн ішінде тауарды тегін қайтару"
+
+msgid "Free Shipping"
+msgstr "Тегін жеткізу"
+
+msgid "Free shipping on all order"
+msgstr "Барлық тапсырысқа тегін жеткізу"
+
+msgid "Go Back To Home"
+msgstr "Басты бетке оралу"
+
+msgid "Help"
+msgstr "Көмек"
+
+msgid "Home"
+msgstr "Басты бет"
+
+msgid "Information"
+msgstr "Ақпарат"
+
+msgid "Laptops & Desktops"
+msgstr "Ноутбуктер мен үстелдік компьютерлер"
+
+msgid "Loading..."
+msgstr "Жүктелуде..."
+
+msgid "Log Out"
+msgstr "Шығу"
+
+msgid "Login"
+msgstr "Кіру"
+
+msgid "Mail Us"
+msgstr "Бізге жазыңыз"
+
+msgid "Main navigation"
+msgstr "Негізгі навигация"
+
+msgid "Marketing"
+msgstr "Маркетинг"
+
+msgid "Mobiles & Tablets"
+msgstr "Ұялы телефондар мен планшеттер"
+
+msgid "My Account"
+msgstr "Менің аккаунтым"
+
+msgid "My Dashboard"
+msgstr "Менің панелім"
+
+msgid "Newsletter"
+msgstr "Жаңалықтарға жазылу"
+
+msgid "On Selected Laptops & Desktop Or Smartphone"
+msgstr "Таңдалған ноутбук, компьютер және смартфондарға"
+
+msgid "Online Service"
+msgstr "Онлайн қызмет"
+
+msgid "Page Not Found"
+msgstr "Бет табылмады"
+
+msgid "Pages"
+msgstr "Беттер"
+
+msgid "Payments"
+msgstr "Төлемдер"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Receive Gift Card"
+msgstr "Сыйлық картасын алыңыз"
+
+msgid "Recieve gift all over oder $50"
+msgstr "$50-ден жоғары тапсырысқа сыйлық"
+
+msgid "Register"
+msgstr "Тіркелу"
+
+msgid "Reviews"
+msgstr "Пікірлер"
+
+msgid "Save Up To A $200"
+msgstr "$200 дейін үнемдеңіз"
+
+msgid "Save Up To A $400"
+msgstr "$400 дейін үнемдеңіз"
+
+msgid "Search Looking For?"
+msgstr "Не іздеп жүрсіз?"
+
+msgid "Skip to content"
+msgstr "Негізгі мазмұнға өту"
+
+msgid "Secure Payment"
+msgstr "Қауіпсіз төлем"
+
+msgid "Server Error"
+msgstr "Сервер қатесі"
+
+msgid "Shop"
+msgstr "Дүкен"
+
+msgid "Shop Now"
+msgstr "Қазір сатып алу"
+
+msgid "Shop Page"
+msgstr "Дүкен беті"
+
+msgid "SignUp"
+msgstr "Тіркелу"
+
+msgid "Single Page"
+msgstr "Жеке бет"
+
+msgid "Single Product"
+msgstr "Жеке тауар"
+
+msgid "SmartPhone"
+msgstr "Смартфон"
+
+msgid "SmartPhone & Smart TV"
+msgstr "Смартфондар мен Smart TV"
+
+msgid "Something went wrong on the server. Please try again later."
+msgstr "Серверде қате болды. Кейінірек қайта көріңіз."
+
+msgid "Special Offer"
+msgstr "Арнайы ұсыныс"
+
+msgid "Subscribe to get new offers and updates from TechnoHub."
+msgstr "TechnoHub-тен жаңа ұсыныстар мен жаңартулар алу үшін жазылыңыз."
+
+msgid "Support"
+msgstr "Қолдау"
+
+msgid "Support 24/7"
+msgstr "24/7 қолдау"
+
+msgid "Telephone"
+msgstr "Телефон"
+
+msgid "Terms and Condition Apply"
+msgstr "Шарттар мен ережелер қолданылады"
+
+msgid "Top Selling"
+msgstr "Ең көп сатылғандар"
+
+msgid "The page you requested does not exist or was moved."
+msgstr "Сұралған бет жоқ немесе басқа жерге ауыстырылған."
+
+msgid "We support online 24 hrs a day"
+msgstr "Біз тәулік бойы онлайн қолдау көрсетеміз"
+
+msgid "We Value Your Security"
+msgstr "Сіздің қауіпсіздігіңіз біз үшін маңызды"
+
+msgid "Admin"
+msgstr "Әкімші"
+
+msgid "Back to login"
+msgstr "Кіру бетіне оралу"
+
+msgid "Back to profile"
+msgstr "Профильге оралу"
+
+msgid "Change password"
+msgstr "Құпия сөзді өзгерту"
+
+msgid "Create account"
+msgstr "Аккаунт ашу"
+
+msgid "Edit profile"
+msgstr "Профильді өңдеу"
+
+msgid "Email"
+msgstr "Электрондық пошта"
+
+msgid "English"
+msgstr "Ағылшынша"
+
+msgid "Favorites"
+msgstr "Таңдаулылар"
+
+msgid "Forgot password?"
+msgstr "Құпия сөзді ұмыттыңыз ба?"
+
+msgid "I already have an account"
+msgstr "Менде аккаунт бар"
+
+msgid "If this email exists, a reset link has been sent."
+msgstr "Егер бұл email бар болса, қалпына келтіру сілтемесі жіберілді."
+
+msgid "Kazakh"
+msgstr "Қазақша"
+
+msgid "My Profile"
+msgstr "Менің профилім"
+
+msgid "Password reset complete"
+msgstr "Құпия сөз қалпына келтірілді"
+
+msgid "Password updated"
+msgstr "Құпия сөз жаңартылды"
+
+msgid "Reset email sent"
+msgstr "Қалпына келтіру хаты жіберілді"
+
+msgid "Reset password"
+msgstr "Құпия сөзді қалпына келтіру"
+
+msgid "Role"
+msgstr "Рөл"
+
+msgid "Russian"
+msgstr "Орысша"
+
+msgid "Save changes"
+msgstr "Өзгерістерді сақтау"
+
+msgid "Save new password"
+msgstr "Жаңа құпия сөзді сақтау"
+
+msgid "Send reset link"
+msgstr "Қалпына келтіру сілтемесін жіберу"
+
+msgid "Set new password"
+msgstr "Жаңа құпия сөз орнату"
+
+msgid "Staff"
+msgstr "Қызметкер"
+
+msgid "This reset link is invalid or expired."
+msgstr "Бұл сілтеме жарамсыз немесе мерзімі өткен."
+
+msgid "Try again"
+msgstr "Қайтадан көріңіз"
+
+msgid "Update password"
+msgstr "Құпия сөзді жаңарту"
+
+msgid "User"
+msgstr "Пайдаланушы"
+
+msgid "Username"
+msgstr "Пайдаланушы аты"
+
+msgid "Watchlist"
+msgstr "Көру тізімі"
+
+msgid "You can now log in with your new password."
+msgstr "Енді жаңа құпия сөзіңізбен кіре аласыз."
+
+msgid "Your password has been changed successfully."
+msgstr "Құпия сөзіңіз сәтті өзгертілді."
+
+msgid "Smartphone"
+msgstr "Смартфон"
+
+msgid "iPhone 6 Mockup"
+msgstr "iPhone 6 макеті"
+
+msgid "Camera"
+msgstr "Камера"
+
+msgid "Canon EOS 5D DSLR"
+msgstr "Canon EOS 5D DSLR"
+
+msgid "Lens"
+msgstr "Объектив"
+
+msgid "Sigma 24-70mm Lens"
+msgstr "Sigma 24-70мм объективі"
+
+msgid "Smart Camera"
+msgstr "Ақылды камера"
+
+msgid "YI Home Security Cam"
+msgstr "YI үй қауіпсіздік камерасы"
+
+msgid "Instant Camera"
+msgstr "Жедел камера"
+
+msgid "Polaroid OneStep 2"
+msgstr "Polaroid OneStep 2"
+
+msgid "Audio"
+msgstr "Аудио"
+
+msgid "Sony WH-1000XM4"
+msgstr "Sony WH-1000XM4"
+
+msgid "Desktop"
+msgstr "Үстелдік компьютер"
+
+msgid "Apple iMac 24-inch"
+msgstr "Apple iMac 24 дюйм"
+
+msgid "iPhone 5s Bundle"
+msgstr "iPhone 5s жинағы"
+
+msgid "Additional Products"
+msgstr "Қосымша тауарлар"
+
+msgid "Average Rating"
+msgstr "Орташа рейтинг"
+
+msgid "Camera Leance"
+msgstr "Камера объективі"
+
+msgid "Default Sorting"
+msgstr "Әдепкі сұрыптау"
+
+msgid "Featured products"
+msgstr "Ұсынылған тауарлар"
+
+msgid "Featured"
+msgstr "Таңдаулы"
+
+msgid "Find The Best Camera for You!"
+msgstr "Өзіңізге ең жақсы камераны табыңыз!"
+
+msgid "Find The Best Whatches for You!"
+msgstr "Өзіңізге ең жақсы сағатты табыңыз!"
+
+msgid "Get UP To 50% Off"
+msgstr "50%-ға дейін жеңілдік алыңыз"
+
+msgid "High to low"
+msgstr "Жоғарыдан төменге"
+
+msgid "Low to high"
+msgstr "Төменнен жоғарыға"
+
+msgid "New"
+msgstr "Жаңа"
+
+msgid "New Arrivals"
+msgstr "Жаңа келгендер"
+
+msgid "Newness"
+msgstr "Жаңасы алдымен"
+
+msgid "Nothing"
+msgstr "Ештеңе"
+
+msgid "Off"
+msgstr "Жеңілдік"
+
+msgid "Our Products"
+msgstr "Біздің тауарлар"
+
+msgid "PRODUCT TAGS"
+msgstr "Өнім тегтері"
+
+msgid "Popularity"
+msgstr "Танымалдылығы"
+
+msgid "Price"
+msgstr "Баға"
+
+msgid "Products Categories"
+msgstr "Өнім санаттары"
+
+msgid "SALE"
+msgstr "ЖЕҢІЛДІК"
+
+msgid "Select By Color"
+msgstr "Түс бойынша таңдау"
+
+msgid "Smart Whatch"
+msgstr "Ақылды сағат"
+
+msgid "Sort By:"
+msgstr "Сұрыптау:"
+
+msgid "Vew More"
+msgstr "Көбірек көру"
+
+msgid "black"
+msgstr "қара"
+
+msgid "brand"
+msgstr "бренд"
+
+msgid "camera"
+msgstr "камера"
+
+msgid "drone"
+msgstr "дрон"
+
+msgid "keywords"
+msgstr "кілт сөздер"
+
+msgid "phone"
+msgstr "телефон"
+
+msgid "slaes"
+msgstr "сатылым"
+
+msgid "tablats"
+msgstr "планшеттер"
+
+msgid "talevision"
+msgstr "теледидар"
+
+msgid "white"
+msgstr "ақ"
+
+msgid "Dark mode"
+msgstr "Қараңғы режим"
+
+msgid "Find The Best Smart Devices for You!"
+msgstr "Сізге ең жақсы смарт құрылғыларды табыңыз!"
+
+msgid "Gold"
+msgstr "Алтын"
+
+msgid "Green"
+msgstr "Жасыл"
+
+msgid "Light mode"
+msgstr "Жарық режим"
+
+msgid "No products found for selected filters."
+msgstr "Таңдалған сүзгілер бойынша тауар табылмады."
+
+msgid "Open 404 page"
+msgstr "404 бетін ашу"
+
+msgid "Open current page"
+msgstr "Ағымдағы бетті ашу"
+
+msgid "Related Products"
+msgstr "Ұқсас тауарлар"
+
+msgid "Reset filters"
+msgstr "Сүзгілерді қалпына келтіру"
+
+msgid "Smart Devices"
+msgstr "Смарт құрылғылар"
+
+msgid "This legacy template has been replaced. Use the current product detail page."
+msgstr "Бұл ескі шаблон ауыстырылды. Ағымдағы тауардың толық бетін қолданыңыз."
+
+msgid "Use the project-wide custom 404 page."
+msgstr "Жобаға ортақ кастом 404 бетін қолданыңыз."
+
+msgid "White"
+msgstr "Ақ"
+
+msgid "Product detail page placeholder integrated with Django templates."
+msgstr "Тауардың толық бетіне арналған уақытша блок Django шаблондарымен біріктірілді."
+
+msgid "On Selected Laptops, Desktop and Smartphones"
+msgstr "Таңдалған ноутбуктерге, үстелдік компьютерлерге және смартфондарға"
+
+msgid "Terms and conditions apply."
+msgstr "Шарттар мен ережелер қолданылады."
+
+msgid "API status endpoint:"
+msgstr "API күй endpoint-і:"
+
+msgid "Search products"
+msgstr "Өнімдерді іздеу"
+
+msgid "Categories"
+msgstr "Санаттар"
+
+msgid "All"
+msgstr "Барлығы"
+
+msgid "No categories"
+msgstr "Санаттар жоқ"
+
+msgid "Brands"
+msgstr "Брендтер"
+
+msgid "No brands"
+msgstr "Брендтер жоқ"
+
+msgid "Color"
+msgstr "Түс"
+
+msgid "All colors"
+msgstr "Барлық түстер"
+
+msgid "Min price"
+msgstr "Ең төмен баға"
+
+msgid "Max price"
+msgstr "Ең жоғары баға"
+
+msgid "Apply filters"
+msgstr "Сүзгілерді қолдану"
+
+msgid "Reset"
+msgstr "Қалпына келтіру"
+
+msgid "Found: %(count)s products"
+msgstr "Табылды: %(count)s өнім"
+
+msgid "Sort"
+msgstr "Сұрыптау"
+
+msgid "No products found for current filters."
+msgstr "Ағымдағы сүзгілер бойынша тауар табылмады."
+
+msgid "Black"
+msgstr "Қара"
+
+msgid "Products"
+msgstr "Тауарлар"
+
+msgid "Orders"
+msgstr "Тапсырыстар"
+
+msgid "Items sold"
+msgstr "Сатылған тауарлар"
+
+msgid "Total sales"
+msgstr "Жалпы сатылым"
+
+msgid "Stock remaining"
+msgstr "Қалған қор"
+
+msgid "Low stock"
+msgstr "Қор аз"
+
+msgid "Products by category"
+msgstr "Санат бойынша тауарлар"
+
+msgid "Products by brand"
+msgstr "Бренд бойынша тауарлар"
+
+msgid "Top selling products"
+msgstr "Ең көп сатылған тауарлар"
+
+msgid "Low stock products"
+msgstr "Қоры аз тауарлар"
+
+msgid "Recent orders"
+msgstr "Соңғы тапсырыстар"
+
+msgid "No data"
+msgstr "Дерек жоқ"
+
+msgid "Checkout"
+msgstr "Төлем"
+
+msgid "Cart"
+msgstr "Себет"
+
+msgid "Delivery details"
+msgstr "Жеткізу мәліметтері"
+
+msgid "Payment method"
+msgstr "Төлем әдісі"
+
+msgid "Card details"
+msgstr "Карта деректері"
+
+msgid "Secure payment"
+msgstr "Қауіпсіз төлем"
+
+msgid "Cardholder name"
+msgstr "Карта иесінің аты"
+
+msgid "Name on card"
+msgstr "Картадағы аты"
+
+msgid "Card number"
+msgstr "Карта нөмірі"
+
+msgid "Expiry date (MM/YY)"
+msgstr "Жарамдылық мерзімі (MM/YY)"
+
+msgid "CVC"
+msgstr "CVC"
+
+msgid "Place order"
+msgstr "Тапсырысты рәсімдеу"
+
+msgid "Order summary"
+msgstr "Тапсырыс қорытындысы"
+
+msgid "Items"
+msgstr "Тауар саны"
+
+msgid "Subtotal"
+msgstr "Аралық сома"
+
+msgid "City"
+msgstr "Қала"
+
+msgid "Street"
+msgstr "Көше"
+
+msgid "House"
+msgstr "Үй"
+
+msgid "Apartment"
+msgstr "Пәтер"
+
+msgid "Postal code"
+msgstr "Пошта индексі"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Comment"
+msgstr "Түсініктеме"
+
+msgid "Cardholder name is required."
+msgstr "Карта иесінің аты қажет."
+
+msgid "Enter a valid card number."
+msgstr "Дұрыс карта нөмірін енгізіңіз."
+
+msgid "Enter a valid CVC."
+msgstr "Дұрыс CVC енгізіңіз."
+
+msgid "Enter expiry as MM/YY."
+msgstr "MM/YY форматында енгізіңіз."
+
+msgid "Enter a valid expiry month."
+msgstr "Жарамды айды енгізіңіз."
+
+msgid "My Watchlist"
+msgstr "Менің көру тізімім"
+
+msgid "Keep track of movies you want to watch and update their status as you go."
+msgstr "Көргіңіз келетін фильмдерді белгілеп, күйін оңай жаңартыңыз."
+
+msgid "Total items"
+msgstr "Жалпы саны"
+
+msgid "Quick filters"
+msgstr "Жылдам сүзгілер"
+
+msgid "Filter by status"
+msgstr "Күйі бойынша сүзгілеу"
+
+msgid "All statuses"
+msgstr "Барлық күйлер"
+
+msgid "Apply filter"
+msgstr "Сүзгіні қолдану"
+
+msgid "Reset filter"
+msgstr "Сүзгіні тазарту"
+
+msgid "Status legend"
+msgstr "Күй түсіндірмесі"
+
+msgid "Updated"
+msgstr "Жаңартылған"
+
+msgid "Change status"
+msgstr "Күйін өзгерту"
+
+msgid "Update status"
+msgstr "Күйді жаңарту"
+
+msgid "Remove from watchlist"
+msgstr "Көру тізімінен алып тастау"
+
+msgid "Your watchlist is empty."
+msgstr "Көру тізімі бос."
+
+msgid "Add movies from the catalog to start tracking what you want to watch."
+msgstr "Көргіңіз келетін фильмдерді каталогтан қосыңыз."
+
+msgid "Browse movies"
+msgstr "Фильмдерді көру"
+

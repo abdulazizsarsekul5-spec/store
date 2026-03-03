@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+{% load i18n static product_extras %}
+
+{% block title %}{{ product.name }} - TechnoHub{% endblock %}
+
+{% block extra_head %}
+<style>
+    .product-hero {
+        background: radial-gradient(circle at 20% 20%, rgba(242, 139, 0, 0.18), transparent 55%),
+            linear-gradient(180deg, rgba(255, 250, 242, 0.85), #ffffff 70%);
+        padding: 48px 0 56px;
+    }
+
+    .product-hero-shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 32px;
+        align-items: start;
+    }
+
+    .product-gallery {
+        display: grid;
+        gap: 14px;
+        position: sticky;
+        top: 96px;
+    }
+
+    .product-image-card {
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: 0 18px 40px rgba(17, 24, 39, 0.12);
+        border: 1px solid rgba(17, 24, 39, 0.06);
+    }
+
+    .product-image-card img {
+        width: 100%;
+        border-radius: 18px;
+        object-fit: cover;
+    }
+
+    .product-thumb-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .product-thumb-row a {
+        display: block;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(17, 24, 39, 0.08);
+        background: #fff;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-thumb-row a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(17, 24, 39, 0.12);
+    }
+
+    .product-thumb-row img {
+        width: 100%;
+        height: 72px;
+        object-fit: cover;
+    }
+
+    .product-info-card {
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 28px 32px;
+        box-shadow: 0 18px 40px rgba(17, 24, 39, 0.12);
+        border: 1px solid rgba(17, 24, 39, 0.06);
+        display: grid;
+        gap: 18px;
+    }
+
+    .product-info-card h2 {
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .product-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        color: #6b7280;
+        font-size: 0.95rem;
+    }
+
+    .meta-chip {
+        background: #f3f4f6;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .product-price-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 12px;
+    }
+
+    .product-price {
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: #f28b00;
+    }
+
+    .product-old-price {
+        font-size: 1rem;
+        color: #ef4444;
+        text-decoration: line-through;
+    }
+
+    .product-summary {
+        color: #4b5563;
+        line-height: 1.6;
+    }
+
+    .product-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .product-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .product-tags a {
+        color: #f28b00;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .product-detail-shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px 60px;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        gap: 24px;
+        margin-top: -36px;
+    }
+
+    .detail-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 24px;
+        border: 1px solid rgba(17, 24, 39, 0.06);
+        box-shadow: 0 16px 32px rgba(17, 24, 39, 0.08);
+    }
+
+    .reviews-list article {
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .related-shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px 72px;
+    }
+
+    @media (max-width: 992px) {
+        .product-hero-shell,
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .product-gallery {
+            position: static;
+        }
+
+        .product-thumb-row {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">{{ product.name }}</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'products:shop' %}">{% trans "Shop" %}</a></li>
+        <li class="breadcrumb-item active text-white">{{ product.name }}</li>
+    </ol>
+</div>
+
+<section class="product-hero">
+    <div class="product-hero-shell">
+        <div class="product-gallery">
+            <div class="product-image-card">
+                {% with image=product.primary_image %}
+                    {% if image and image.image %}
+                        <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                    {% elif product.legacy_image %}
+                        <img src="{% static product.legacy_image %}" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static 'img/placeholder-product.png' %}" alt="{{ product.name }}">
+                    {% endif %}
+                {% endwith %}
+            </div>
+            {% if product.images.all %}
+                <div class="product-thumb-row">
+                    {% for image in product.images.all|slice:":4" %}
+                        <a href="{{ image.image.url }}" target="_blank" rel="noreferrer">
+                            <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="product-info-card">
+            <div>
+                <h2>{{ product.name }}</h2>
+                <div class="product-meta">
+                    <span class="meta-chip">{% trans "Brand" %}: {{ product.brand.name }}</span>
+                    <span class="meta-chip">{% trans "SKU" %}: {{ product.sku }}</span>
+                    <span class="meta-chip">{% trans "Stock" %}: {{ product.stock }}</span>
+                    <span class="meta-chip">{% trans "Rating" %}: {{ product.average_rating }}</span>
+                </div>
+            </div>
+
+            <div class="product-price-row">
+                <span class="product-price">{{ product.price|format_price:currency }}</span>
+                {% if product.old_price %}
+                    <span class="product-old-price">{{ product.old_price|format_price:currency }}</span>
+                {% endif %}
+            </div>
+
+            <div class="product-tags">
+                <span class="meta-chip">{% trans "Categories" %}:</span>
+                {% for category in product.categories.all %}
+                    <a href="{% url 'products:shop' %}?category={{ category.slug }}">{{ category.name }}</a>{% if not forloop.last %},{% endif %}
+                {% empty %}
+                    <span class="meta-chip">-</span>
+                {% endfor %}
+            </div>
+
+            <p class="product-summary">{{ product.short_description|default:product.description }}</p>
+
+            <div class="product-actions">
+                <form method="post" action="{% url 'cart:add' product.slug %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="btn btn-primary rounded-pill px-4">
+                        <i class="fas fa-shopping-cart me-2"></i>{% trans "Add To Cart" %}
+                    </button>
+                </form>
+                {% if user.is_authenticated %}
+                    {% if is_in_wishlist %}
+                        <form method="post" action="{% url 'products:wishlist_remove' product.slug %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" class="btn btn-outline-danger rounded-pill px-4">{% trans "Remove from wishlist" %}</button>
+                        </form>
+                    {% else %}
+                        <form method="post" action="{% url 'products:wishlist_add' product.slug %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" class="btn btn-outline-primary rounded-pill px-4">{% trans "Add to wishlist" %}</button>
+                        </form>
+                    {% endif %}
+                {% endif %}
+                {% if can_manage_product %}
+                    <a href="{% url 'products:manage_edit' product.pk %}" class="btn btn-outline-secondary rounded-pill px-4">{% trans "Edit" %}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="product-detail-shell">
+    <div class="detail-grid">
+        <div class="detail-card">
+            <h4 class="mb-3">{% trans "Description" %}</h4>
+            {% if product.description %}
+                <p class="mb-0">{{ product.description }}</p>
+            {% else %}
+                <p class="mb-0 text-muted">{% trans "No description provided." %}</p>
+            {% endif %}
+        </div>
+
+        <div class="detail-card">
+            <h4 class="mb-3">{% trans "Leave a review" %}</h4>
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'products:review_create' product.slug %}">
+                    {% csrf_token %}
+                    {% for field in review_form %}
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="text-danger small">{{ field.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary rounded-pill px-4">{% trans "Submit review" %}</button>
+                </form>
+            {% else %}
+                <p class="mb-0">
+                    {% trans "Please" %}
+                    <a href="{% url 'users:login' %}?next={{ request.get_full_path|urlencode }}">{% trans "log in" %}</a>
+                    {% trans "to leave a review." %}
+                </p>
+            {% endif %}
+        </div>
+
+        <div class="detail-card reviews-list">
+            <h4 class="mb-3">{% trans "Reviews" %}</h4>
+            {% for review in reviews %}
+                <article>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong>{{ review.user.username }}</strong>
+                        <span class="badge bg-secondary">{{ review.rating }}/5</span>
+                    </div>
+                    <p class="mb-1 mt-2 fw-bold">{{ review.title }}</p>
+                    <p class="mb-0">{{ review.text }}</p>
+                </article>
+            {% empty %}
+                <p class="text-muted mb-0">{% trans "No reviews yet." %}</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="related-shell">
+    <h4 class="text-primary mb-3">{% trans "Related products" %}</h4>
+    <div class="row g-4">
+        {% for related in related_products %}
+            <div class="col-md-6 col-lg-3">
+                {% include "components/product_card.html" with product=related %}
+            </div>
+        {% empty %}
+            <p class="text-muted">{% trans "No related products." %}</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

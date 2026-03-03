@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Shop" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6 wow fadeInUp" data-wow-delay="0.1s">{% trans "Shop Page" %}</h1>
+    <ol class="breadcrumb justify-content-center mb-0 wow fadeInUp" data-wow-delay="0.3s">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item"><a href="#">{% trans "Pages" %}</a></li>
+        <li class="breadcrumb-item active text-white">{% trans "Shop" %}</li>
+    </ol>
+</div>
+
+<div class="container-fluid bg-light py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.2s">
+                <a href="{% url 'products:shop' %}?category=electronics" class="d-flex align-items-center justify-content-between border bg-white rounded p-4">
+                    <div>
+                        <p class="text-muted mb-3">{% trans "Find The Best Camera for You!" %}</p>
+                        <h3 class="text-primary">{% trans "Smart Camera" %}</h3>
+                        <h1 class="display-3 text-secondary mb-0">40% <span class="text-primary fw-normal">{% trans "Off" %}</span></h1>
+                    </div>
+                    <img src="{% static 'img/product-1.png' %}" class="img-fluid" alt="Camera Offer">
+                </a>
+            </div>
+            <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.3s">
+                <a href="{% url 'products:shop' %}?category=smart" class="d-flex align-items-center justify-content-between border bg-white rounded p-4">
+                    <div>
+                        <p class="text-muted mb-3">{% trans "Find The Best Smart Devices for You!" %}</p>
+                        <h3 class="text-primary">{% trans "Smart Devices" %}</h3>
+                        <h1 class="display-3 text-secondary mb-0">20% <span class="text-primary fw-normal">{% trans "Off" %}</span></h1>
+                    </div>
+                    <img src="{% static 'img/product-2.png' %}" class="img-fluid" alt="Smart Device Offer">
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid shop py-5">
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-3 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="product-categories mb-4">
+                    <h4>{% trans "Products Categories" %}</h4>
+                    <ul class="list-unstyled">
+                        <li>
+                            <div class="categories-item">
+                                <a href="{% url 'products:shop' %}?category=accessories" class="text-dark {% if active_category == 'accessories' %}fw-bold text-primary{% endif %}"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "Accessories" %}</a>
+                                <span>({{ category_counts.accessories|default:global_category_counts.accessories }})</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="categories-item">
+                                <a href="{% url 'products:shop' %}?category=electronics" class="text-dark {% if active_category == 'electronics' %}fw-bold text-primary{% endif %}"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "Electronics & Computer" %}</a>
+                                <span>({{ category_counts.electronics|default:global_category_counts.electronics }})</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="categories-item">
+                                <a href="{% url 'products:shop' %}?category=laptops" class="text-dark {% if active_category == 'laptops' %}fw-bold text-primary{% endif %}"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "Laptops & Desktops" %}</a>
+                                <span>({{ category_counts.laptops|default:global_category_counts.laptops }})</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="categories-item">
+                                <a href="{% url 'products:shop' %}?category=mobiles" class="text-dark {% if active_category == 'mobiles' %}fw-bold text-primary{% endif %}"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "Mobiles & Tablets" %}</a>
+                                <span>({{ category_counts.mobiles|default:global_category_counts.mobiles }})</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="categories-item">
+                                <a href="{% url 'products:shop' %}?category=smart" class="text-dark {% if active_category == 'smart' %}fw-bold text-primary{% endif %}"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "SmartPhone & Smart TV" %}</a>
+                                <span>({{ category_counts.smart|default:global_category_counts.smart }})</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="price mb-4">
+                    <h4 class="mb-2">{% trans "Price" %}</h4>
+                    <input type="range" class="form-range w-100" id="rangeInput" name="rangeInput" min="0" max="2000" value="0" oninput="amount.value=rangeInput.value">
+                    <output id="amount" name="amount" for="rangeInput">0</output>
+                </div>
+
+                <div class="product-color mb-3">
+                    <h4>{% trans "Select By Color" %}</h4>
+                    <ul class="list-unstyled">
+                        <li>
+                            <div class="product-color-item">
+                                <a href="{% url 'products:shop' %}?color=gold" class="text-dark {% if selected_color == 'gold' %}fw-bold text-primary{% endif %}"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "Gold" %}</a>
+                                <span>({{ color_counts.gold }})</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="product-color-item">
+                                <a href="{% url 'products:shop' %}?color=green" class="text-dark {% if selected_color == 'green' %}fw-bold text-primary{% endif %}"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "Green" %}</a>
+                                <span>({{ color_counts.green }})</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="product-color-item">
+                                <a href="{% url 'products:shop' %}?color=white" class="text-dark {% if selected_color == 'white' %}fw-bold text-primary{% endif %}"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "White" %}</a>
+                                <span>({{ color_counts.white }})</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="additional-product mb-4">
+                    <h4>{% trans "Additional Products" %}</h4>
+                    <form method="get" action="{% url 'products:shop' %}">
+                        {% if selected_color %}<input type="hidden" name="color" value="{{ selected_color }}">{% endif %}
+                        <div class="additional-product-item">
+                            <input type="radio" class="me-2" id="Categories-1" name="extra" value="accessories" onchange="this.form.submit()" {% if selected_extra == 'accessories' %}checked{% endif %}>
+                            <label for="Categories-1" class="text-dark">{% trans "Accessories" %}</label>
+                        </div>
+                        <div class="additional-product-item">
+                            <input type="radio" class="me-2" id="Categories-2" name="extra" value="electronics" onchange="this.form.submit()" {% if selected_extra == 'electronics' %}checked{% endif %}>
+                            <label for="Categories-2" class="text-dark">{% trans "Electronics & Computer" %}</label>
+                        </div>
+                        <div class="additional-product-item">
+                            <input type="radio" class="me-2" id="Categories-3" name="extra" value="laptops" onchange="this.form.submit()" {% if selected_extra == 'laptops' %}checked{% endif %}>
+                            <label for="Categories-3" class="text-dark">{% trans "Laptops & Desktops" %}</label>
+                        </div>
+                        <div class="additional-product-item">
+                            <input type="radio" class="me-2" id="Categories-4" name="extra" value="mobiles" onchange="this.form.submit()" {% if selected_extra == 'mobiles' %}checked{% endif %}>
+                            <label for="Categories-4" class="text-dark">{% trans "Mobiles & Tablets" %}</label>
+                        </div>
+                        <div class="additional-product-item">
+                            <input type="radio" class="me-2" id="Categories-5" name="extra" value="smart" onchange="this.form.submit()" {% if selected_extra == 'smart' %}checked{% endif %}>
+                            <label for="Categories-5" class="text-dark">{% trans "SmartPhone & Smart TV" %}</label>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-9 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="rounded mb-4 position-relative">
+                    <img src="{% static 'img/product-banner-3.jpg' %}" class="img-fluid rounded w-100" style="height: 250px;" alt="Shop Banner">
+                    <div class="position-absolute rounded d-flex flex-column align-items-center justify-content-center text-center" style="width: 100%; height: 250px; top: 0; left: 0; background: rgba(242, 139, 0, 0.3);">
+                        <h4 class="display-5 text-primary">{% trans "SALE" %}</h4>
+                        <h3 class="display-4 text-white mb-4">{% trans "Get UP To 50% Off" %}</h3>
+                        <a href="{% url 'products:shop' %}" class="btn btn-primary rounded-pill">{% trans "Shop Now" %}</a>
+                    </div>
+                </div>
+
+                <div class="row g-4 align-items-center mb-3">
+                    <div class="col-md-8">
+                        <div class="input-group w-100 mx-auto d-flex">
+                            <input type="search" class="form-control p-3" placeholder="{% trans 'keywords' %}" aria-label="Search">
+                            <span class="input-group-text p-3"><i class="fa fa-search"></i></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <span class="text-muted">{% blocktrans with count=total_products %}Products: {{ count }}{% endblocktrans %}</span>
+                    </div>
+                </div>
+
+                <ul class="nav nav-pills d-inline-flex text-center py-2 px-2 rounded bg-light mb-4">
+                    <li class="nav-item me-4">
+                        <a class="bg-light" data-bs-toggle="pill" href="#tab-5">
+                            <i class="fas fa-th fa-3x text-primary"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="bg-light" data-bs-toggle="pill" href="#tab-6">
+                            <i class="fas fa-bars fa-3x text-primary"></i>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div id="tab-5" class="tab-pane fade show p-0 active">
+                        <div class="row g-4 product">
+                            {% for product in products %}
+                            <div class="col-lg-4">
+                                <div class="product-item rounded wow fadeInUp" data-wow-delay="0.1s">
+                                    <div class="product-item-inner border rounded">
+                                        <div class="product-item-inner-item">
+                                            <img src="{% static product.image %}" class="img-fluid w-100 rounded-top" alt="{{ product.name }}">
+                                            {% if product.badge %}
+                                            <div class="product-new">{% translate product.badge %}</div>
+                                            {% endif %}
+                                            <div class="product-details">
+                                                <a href="{% url 'products:single' %}?id={{ product.id }}"><i class="fa fa-eye fa-1x"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="text-center rounded-bottom p-4">
+                                            <a href="{% url 'products:shop' %}?category={{ product.category }}" class="d-block mb-2">{% translate product.category_label %}</a>
+                                            <a href="{% url 'products:single' %}?id={{ product.id }}" class="d-block h4">{% translate product.name %}</a>
+                                            <del class="me-2 fs-5">{{ product.old_price_display }}</del>
+                                            <span class="text-primary fs-5">{{ product.price_display }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0">
+                                        <a href="{% url 'cart:cart' %}" class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"><i class="fas fa-shopping-cart me-2"></i>{% trans "Add To Cart" %}</a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="col-12">
+                                <div class="alert alert-warning mb-0">{% trans "No products found for selected filters." %}</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div id="tab-6" class="tab-pane fade show p-0">
+                        <div class="row g-4">
+                            {% for product in products %}
+                            <div class="col-lg-6">
+                                <div class="products-mini-item border">
+                                    <div class="row g-0">
+                                        <div class="col-5">
+                                            <div class="products-mini-img border-end h-100">
+                                                <img src="{% static product.image %}" class="img-fluid w-100 h-100" alt="{{ product.name }}">
+                                                <div class="products-mini-icon rounded-circle bg-primary">
+                                                    <a href="{% url 'products:single' %}?id={{ product.id }}"><i class="fa fa-eye fa-1x text-white"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-7">
+                                            <div class="products-mini-content p-3">
+                                                <a href="{% url 'products:shop' %}?category={{ product.category }}" class="d-block mb-2">{% translate product.category_label %}</a>
+                                                <a href="{% url 'products:single' %}?id={{ product.id }}" class="d-block h4">{% translate product.name %}</a>
+                                                <del class="me-2 fs-5">{{ product.old_price_display }}</del>
+                                                <span class="text-primary fs-5">{{ product.price_display }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="products-mini-add border p-3">
+                                        <a href="{% url 'cart:cart' %}" class="btn btn-primary border-secondary rounded-pill py-2 px-4"><i class="fas fa-shopping-cart me-2"></i>{% trans "Add To Cart" %}</a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="col-12">
+                                <div class="alert alert-warning mb-0">{% trans "No products found for selected filters." %}</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-4">
+                    <a href="{% url 'products:shop' %}" class="btn btn-outline-primary btn-sm rounded-pill">{% trans "Reset filters" %}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}404 - TechnoHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="alert alert-info mb-0" role="alert">
+    {% trans "Use the project-wide custom 404 page." %}
+    <a href="{% url 'pages:error_404_preview' %}" class="alert-link">{% trans "Open 404 page" %}</a>
+  </div>
+</div>
+{% endblock %}

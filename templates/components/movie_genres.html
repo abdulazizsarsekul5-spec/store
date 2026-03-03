@@ -1,0 +1,9 @@
+<div class="chips">
+    {% for genre in genres %}
+        <a class="chip" href="{% url 'movies:index' %}?genre={{ genre.slug }}">
+            {{ genre.name }}
+        </a>
+    {% empty %}
+        <span class="muted">No genres</span>
+    {% endfor %}
+</div>

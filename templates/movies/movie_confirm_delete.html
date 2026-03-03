@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Delete {{ object.title }}{% endblock %}
+
+{% block content %}
+<section class="card stack">
+    <h1>Delete movie</h1>
+    <p>Are you sure you want to delete <strong>{{ object.title }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="btn-row">
+            <button type="submit" class="btn danger">Delete</button>
+            <a class="btn ghost" href="{% url 'movies:detail' object.slug %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,784 @@
+﻿msgid ""
+msgstr ""
+"Project-Id-Version: TechnoHub\n"
+"POT-Creation-Date: 2026-02-24 00:00+0000\n"
+"PO-Revision-Date: 2026-02-24 00:00+0000\n"
+"Last-Translator: TechnoHub Team\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "30 days money back guarantee!"
+msgstr "Гарантия возврата денег 30 дней!"
+
+msgid "404 Page"
+msgstr "Страница 404"
+
+msgid "Accessories"
+msgstr "Аксессуары"
+
+msgid "Add To Cart"
+msgstr "Добавить в корзину"
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "All Categories"
+msgstr "Все категории"
+
+msgid "All Category"
+msgstr "Все категории"
+
+msgid "All Products"
+msgstr "Все товары"
+
+msgid "All right reserved."
+msgstr "Все права защищены."
+
+msgid "API"
+msgstr "API"
+
+msgid "Back Home"
+msgstr "Назад на главную"
+
+msgid "Bestseller"
+msgstr "Хиты продаж"
+
+msgid "Bestseller Products"
+msgstr "Хитовые товары"
+
+msgid "Call Us:"
+msgstr "Позвоните нам:"
+
+msgid "Cart Page"
+msgstr "Страница корзины"
+
+msgid "Category 1"
+msgstr "Категория 1"
+
+msgid "Category 2"
+msgstr "Категория 2"
+
+msgid "Category 3"
+msgstr "Категория 3"
+
+msgid "Category 4"
+msgstr "Категория 4"
+
+msgid "Cheackout"
+msgstr "Оформление заказа"
+
+msgid "Cheackout Page"
+msgstr "Страница оформления"
+
+msgid "Contact"
+msgstr "Контакты"
+
+msgid "Contact Us"
+msgstr "Связаться с нами"
+
+msgid "Customer Service"
+msgstr "Служба поддержки"
+
+msgid "Dashboard"
+msgstr "Панель управления"
+
+msgid "Designed By"
+msgstr "Дизайн"
+
+msgid "Distributed By"
+msgstr "Распространение"
+
+msgid "Electronics & Computer"
+msgstr "Электроника и компьютеры"
+
+msgid "Enter your email"
+msgstr "Введите ваш email"
+
+msgid "Extras"
+msgstr "Дополнительно"
+
+msgid "Free Return"
+msgstr "Бесплатный возврат"
+
+msgid "Free return products in 30 days"
+msgstr "Бесплатный возврат товара в течение 30 дней"
+
+msgid "Free Shipping"
+msgstr "Бесплатная доставка"
+
+msgid "Free shipping on all order"
+msgstr "Бесплатная доставка на все заказы"
+
+msgid "Go Back To Home"
+msgstr "Вернуться на главную"
+
+msgid "Help"
+msgstr "Помощь"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Information"
+msgstr "Информация"
+
+msgid "Laptops & Desktops"
+msgstr "Ноутбуки и десктопы"
+
+msgid "Loading..."
+msgstr "Загрузка..."
+
+msgid "Log Out"
+msgstr "Выйти"
+
+msgid "Login"
+msgstr "Войти"
+
+msgid "Mail Us"
+msgstr "Напишите нам"
+
+msgid "Main navigation"
+msgstr "Основная навигация"
+
+msgid "Marketing"
+msgstr "Маркетинг"
+
+msgid "Mobiles & Tablets"
+msgstr "Мобильные и планшеты"
+
+msgid "My Account"
+msgstr "Мой аккаунт"
+
+msgid "My Dashboard"
+msgstr "Моя панель"
+
+msgid "Newsletter"
+msgstr "Рассылка"
+
+msgid "On Selected Laptops & Desktop Or Smartphone"
+msgstr "На выбранные ноутбуки, ПК и смартфоны"
+
+msgid "Online Service"
+msgstr "Онлайн-сервис"
+
+msgid "Page Not Found"
+msgstr "Страница не найдена"
+
+msgid "Pages"
+msgstr "Страницы"
+
+msgid "Payments"
+msgstr "Платежи"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Receive Gift Card"
+msgstr "Получите подарочную карту"
+
+msgid "Recieve gift all over oder $50"
+msgstr "Подарок на заказы от $50"
+
+msgid "Register"
+msgstr "Регистрация"
+
+msgid "Reviews"
+msgstr "Отзывы"
+
+msgid "Save Up To A $200"
+msgstr "Экономьте до $200"
+
+msgid "Save Up To A $400"
+msgstr "Экономьте до $400"
+
+msgid "Search Looking For?"
+msgstr "Что вы ищете?"
+
+msgid "Skip to content"
+msgstr "Перейти к содержимому"
+
+msgid "Secure Payment"
+msgstr "Безопасная оплата"
+
+msgid "Server Error"
+msgstr "Ошибка сервера"
+
+msgid "Shop"
+msgstr "Магазин"
+
+msgid "Shop Now"
+msgstr "Купить сейчас"
+
+msgid "Shop Page"
+msgstr "Страница магазина"
+
+msgid "SignUp"
+msgstr "Подписаться"
+
+msgid "Single Page"
+msgstr "Одиночная страница"
+
+msgid "Single Product"
+msgstr "Товар"
+
+msgid "SmartPhone"
+msgstr "Смартфон"
+
+msgid "SmartPhone & Smart TV"
+msgstr "Смартфоны и Smart TV"
+
+msgid "Something went wrong on the server. Please try again later."
+msgstr "На сервере произошла ошибка. Попробуйте позже."
+
+msgid "Special Offer"
+msgstr "Специальное предложение"
+
+msgid "Subscribe to get new offers and updates from TechnoHub."
+msgstr "Подпишитесь, чтобы получать новые предложения и обновления от TechnoHub."
+
+msgid "Support"
+msgstr "Поддержка"
+
+msgid "Support 24/7"
+msgstr "Поддержка 24/7"
+
+msgid "Telephone"
+msgstr "Телефон"
+
+msgid "Terms and Condition Apply"
+msgstr "Действуют условия и положения"
+
+msgid "Top Selling"
+msgstr "Хиты продаж"
+
+msgid "The page you requested does not exist or was moved."
+msgstr "Запрошенная страница не существует или была перемещена."
+
+msgid "We support online 24 hrs a day"
+msgstr "Мы поддерживаем онлайн 24 часа в сутки"
+
+msgid "We Value Your Security"
+msgstr "Мы ценим вашу безопасность"
+
+msgid "Admin"
+msgstr "Администратор"
+
+msgid "Back to login"
+msgstr "Вернуться ко входу"
+
+msgid "Back to profile"
+msgstr "Вернуться в профиль"
+
+msgid "Change password"
+msgstr "Сменить пароль"
+
+msgid "Create account"
+msgstr "Создать аккаунт"
+
+msgid "Edit profile"
+msgstr "Редактировать профиль"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "English"
+msgstr "Английский"
+
+msgid "Favorites"
+msgstr "Избранное"
+
+msgid "Forgot password?"
+msgstr "Забыли пароль?"
+
+msgid "I already have an account"
+msgstr "У меня уже есть аккаунт"
+
+msgid "If this email exists, a reset link has been sent."
+msgstr "Если такой email существует, ссылка для сброса отправлена."
+
+msgid "Kazakh"
+msgstr "Казахский"
+
+msgid "My Profile"
+msgstr "Мой профиль"
+
+msgid "Password reset complete"
+msgstr "Сброс пароля завершен"
+
+msgid "Password updated"
+msgstr "Пароль обновлен"
+
+msgid "Reset email sent"
+msgstr "Письмо для сброса отправлено"
+
+msgid "Reset password"
+msgstr "Сброс пароля"
+
+msgid "Role"
+msgstr "Роль"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "Save changes"
+msgstr "Сохранить изменения"
+
+msgid "Save new password"
+msgstr "Сохранить новый пароль"
+
+msgid "Send reset link"
+msgstr "Отправить ссылку для сброса"
+
+msgid "Set new password"
+msgstr "Установить новый пароль"
+
+msgid "Staff"
+msgstr "Сотрудник"
+
+msgid "This reset link is invalid or expired."
+msgstr "Эта ссылка для сброса недействительна или истекла."
+
+msgid "Try again"
+msgstr "Попробовать снова"
+
+msgid "Update password"
+msgstr "Обновить пароль"
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "Watchlist"
+msgstr "Список просмотра"
+
+msgid "You can now log in with your new password."
+msgstr "Теперь вы можете войти с новым паролем."
+
+msgid "Your password has been changed successfully."
+msgstr "Ваш пароль успешно изменен."
+
+msgid "Smartphone"
+msgstr "Смартфон"
+
+msgid "iPhone 6 Mockup"
+msgstr "Макет iPhone 6"
+
+msgid "Camera"
+msgstr "Камера"
+
+msgid "Canon EOS 5D DSLR"
+msgstr "Canon EOS 5D DSLR"
+
+msgid "Lens"
+msgstr "Объектив"
+
+msgid "Sigma 24-70mm Lens"
+msgstr "Объектив Sigma 24-70мм"
+
+msgid "Smart Camera"
+msgstr "Умная камера"
+
+msgid "YI Home Security Cam"
+msgstr "Домашняя камера безопасности YI"
+
+msgid "Instant Camera"
+msgstr "Мгновенная камера"
+
+msgid "Polaroid OneStep 2"
+msgstr "Polaroid OneStep 2"
+
+msgid "Audio"
+msgstr "Аудио"
+
+msgid "Sony WH-1000XM4"
+msgstr "Sony WH-1000XM4"
+
+msgid "Desktop"
+msgstr "Настольный компьютер"
+
+msgid "Apple iMac 24-inch"
+msgstr "Apple iMac 24 дюйма"
+
+msgid "iPhone 5s Bundle"
+msgstr "Комплект iPhone 5s"
+
+msgid "Additional Products"
+msgstr "Дополнительные товары"
+
+msgid "Average Rating"
+msgstr "Средний рейтинг"
+
+msgid "Camera Leance"
+msgstr "Объектив камеры"
+
+msgid "Default Sorting"
+msgstr "Сортировка по умолчанию"
+
+msgid "Featured products"
+msgstr "Рекомендуемые товары"
+
+msgid "Featured"
+msgstr "Рекомендуемые"
+
+msgid "Find The Best Camera for You!"
+msgstr "Найдите лучшую камеру для себя!"
+
+msgid "Find The Best Whatches for You!"
+msgstr "Найдите лучшие часы для себя!"
+
+msgid "Get UP To 50% Off"
+msgstr "Скидка до 50%"
+
+msgid "High to low"
+msgstr "От высокого к низкому"
+
+msgid "Low to high"
+msgstr "От низкого к высокому"
+
+msgid "New"
+msgstr "Новинка"
+
+msgid "New Arrivals"
+msgstr "Новинки"
+
+msgid "Newness"
+msgstr "Сначала новые"
+
+msgid "Nothing"
+msgstr "Ничего"
+
+msgid "Off"
+msgstr "Скидка"
+
+msgid "Our Products"
+msgstr "Наши товары"
+
+msgid "PRODUCT TAGS"
+msgstr "Теги товаров"
+
+msgid "Popularity"
+msgstr "Популярность"
+
+msgid "Price"
+msgstr "Цена"
+
+msgid "Products Categories"
+msgstr "Категории товаров"
+
+msgid "SALE"
+msgstr "РАСПРОДАЖА"
+
+msgid "Select By Color"
+msgstr "Выбор по цвету"
+
+msgid "Smart Whatch"
+msgstr "Умные часы"
+
+msgid "Sort By:"
+msgstr "Сортировать по:"
+
+msgid "Vew More"
+msgstr "Смотреть больше"
+
+msgid "black"
+msgstr "черный"
+
+msgid "brand"
+msgstr "бренд"
+
+msgid "camera"
+msgstr "камера"
+
+msgid "drone"
+msgstr "дрон"
+
+msgid "keywords"
+msgstr "ключевые слова"
+
+msgid "phone"
+msgstr "телефон"
+
+msgid "slaes"
+msgstr "распродажа"
+
+msgid "tablats"
+msgstr "планшеты"
+
+msgid "talevision"
+msgstr "телевизор"
+
+msgid "white"
+msgstr "белый"
+
+msgid "Dark mode"
+msgstr "Темный режим"
+
+msgid "Find The Best Smart Devices for You!"
+msgstr "Найдите лучшие умные устройства для себя!"
+
+msgid "Gold"
+msgstr "Золотой"
+
+msgid "Green"
+msgstr "Зеленый"
+
+msgid "Light mode"
+msgstr "Светлый режим"
+
+msgid "No products found for selected filters."
+msgstr "По выбранным фильтрам товары не найдены."
+
+msgid "Open 404 page"
+msgstr "Открыть страницу 404"
+
+msgid "Open current page"
+msgstr "Открыть текущую страницу"
+
+msgid "Related Products"
+msgstr "Похожие товары"
+
+msgid "Reset filters"
+msgstr "Сбросить фильтры"
+
+msgid "Smart Devices"
+msgstr "Умные устройства"
+
+msgid "This legacy template has been replaced. Use the current product detail page."
+msgstr "Этот устаревший шаблон заменен. Используйте текущую страницу товара."
+
+msgid "Use the project-wide custom 404 page."
+msgstr "Используйте общую кастомную страницу 404 проекта."
+
+msgid "White"
+msgstr "Белый"
+
+msgid "Product detail page placeholder integrated with Django templates."
+msgstr "Временный блок страницы товара интегрирован в Django-шаблоны."
+
+msgid "On Selected Laptops, Desktop and Smartphones"
+msgstr "На выбранные ноутбуки, десктопы и смартфоны"
+
+msgid "Terms and conditions apply."
+msgstr "Действуют условия и положения."
+
+msgid "API status endpoint:"
+msgstr "Endpoint статуса API:"
+
+msgid "Search products"
+msgstr "Поиск товаров"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "All"
+msgstr "Все"
+
+msgid "No categories"
+msgstr "Категории не найдены"
+
+msgid "Brands"
+msgstr "Бренды"
+
+msgid "No brands"
+msgstr "Бренды не найдены"
+
+msgid "Color"
+msgstr "Цвет"
+
+msgid "All colors"
+msgstr "Все цвета"
+
+msgid "Min price"
+msgstr "Мин. цена"
+
+msgid "Max price"
+msgstr "Макс. цена"
+
+msgid "Apply filters"
+msgstr "Применить фильтры"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Found: %(count)s products"
+msgstr "Найдено: %(count)s товаров"
+
+msgid "Sort"
+msgstr "Сортировка"
+
+msgid "No products found for current filters."
+msgstr "По текущим фильтрам товары не найдены."
+
+msgid "Black"
+msgstr "Черный"
+
+msgid "Products"
+msgstr "Товары"
+
+msgid "Orders"
+msgstr "Заказы"
+
+msgid "Items sold"
+msgstr "Продано товаров"
+
+msgid "Total sales"
+msgstr "Общие продажи"
+
+msgid "Stock remaining"
+msgstr "Остаток на складе"
+
+msgid "Low stock"
+msgstr "Низкий остаток"
+
+msgid "Products by category"
+msgstr "Товары по категориям"
+
+msgid "Products by brand"
+msgstr "Товары по брендам"
+
+msgid "Top selling products"
+msgstr "Самые продаваемые товары"
+
+msgid "Low stock products"
+msgstr "Товары с низким остатком"
+
+msgid "Recent orders"
+msgstr "Последние заказы"
+
+msgid "No data"
+msgstr "Нет данных"
+
+msgid "Checkout"
+msgstr "Оформление заказа"
+
+msgid "Cart"
+msgstr "Корзина"
+
+msgid "Delivery details"
+msgstr "Данные доставки"
+
+msgid "Payment method"
+msgstr "Способ оплаты"
+
+msgid "Card details"
+msgstr "Данные карты"
+
+msgid "Secure payment"
+msgstr "Безопасная оплата"
+
+msgid "Cardholder name"
+msgstr "Имя держателя карты"
+
+msgid "Name on card"
+msgstr "Имя на карте"
+
+msgid "Card number"
+msgstr "Номер карты"
+
+msgid "Expiry date (MM/YY)"
+msgstr "Срок действия (MM/YY)"
+
+msgid "CVC"
+msgstr "CVC"
+
+msgid "Place order"
+msgstr "Оформить заказ"
+
+msgid "Order summary"
+msgstr "Сводка заказа"
+
+msgid "Items"
+msgstr "Товары"
+
+msgid "Subtotal"
+msgstr "Промежуточная сумма"
+
+msgid "City"
+msgstr "Город"
+
+msgid "Street"
+msgstr "Улица"
+
+msgid "House"
+msgstr "Дом"
+
+msgid "Apartment"
+msgstr "Квартира"
+
+msgid "Postal code"
+msgstr "Почтовый индекс"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Comment"
+msgstr "Комментарий"
+
+msgid "Cardholder name is required."
+msgstr "Введите имя держателя карты."
+
+msgid "Enter a valid card number."
+msgstr "Введите корректный номер карты."
+
+msgid "Enter a valid CVC."
+msgstr "Введите корректный CVC."
+
+msgid "Enter expiry as MM/YY."
+msgstr "Введите срок в формате MM/YY."
+
+msgid "Enter a valid expiry month."
+msgstr "Введите корректный месяц."
+
+msgid "My Watchlist"
+msgstr "Мой список просмотра"
+
+msgid "Keep track of movies you want to watch and update their status as you go."
+msgstr "Отмечайте фильмы для просмотра и обновляйте их статус по мере просмотра."
+
+msgid "Total items"
+msgstr "Всего"
+
+msgid "Quick filters"
+msgstr "Быстрые фильтры"
+
+msgid "Filter by status"
+msgstr "Фильтр по статусу"
+
+msgid "All statuses"
+msgstr "Все статусы"
+
+msgid "Apply filter"
+msgstr "Применить фильтр"
+
+msgid "Reset filter"
+msgstr "Сбросить фильтр"
+
+msgid "Status legend"
+msgstr "Легенда статусов"
+
+msgid "Updated"
+msgstr "Обновлено"
+
+msgid "Change status"
+msgstr "Изменить статус"
+
+msgid "Update status"
+msgstr "Обновить статус"
+
+msgid "Remove from watchlist"
+msgstr "Удалить из списка"
+
+msgid "Your watchlist is empty."
+msgstr "Список просмотра пуст."
+
+msgid "Add movies from the catalog to start tracking what you want to watch."
+msgstr "Добавьте фильмы из каталога, чтобы начать отслеживание."
+
+msgid "Browse movies"
+msgstr "Открыть каталог"
+

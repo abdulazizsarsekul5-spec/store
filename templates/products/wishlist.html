@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n product_extras %}
+
+{% block title %}{% trans "Wishlist" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">{% trans "My Wishlist" %}</h1>
+        <a href="{% url 'products:shop' %}" class="btn btn-outline-primary rounded-pill px-4">{% trans "Back to shop" %}</a>
+    </div>
+
+    <div class="row g-4">
+        {% for item in wishlist_items %}
+            <div class="col-md-6 col-lg-4">
+                {% include "components/product_card.html" with product=item.product %}
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info mb-0">{% trans "Wishlist is empty." %}</div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

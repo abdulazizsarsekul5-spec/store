@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block content %}
+<section class="card stack">
+    <h1>{{ movie.title }}</h1>
+    {% include "components/movie_genres.html" with genres=movie.genres.all %}
+
+    <p><strong>Description:</strong> {{ movie.description|default:"-" }}</p>
+
+    <div class="grid">
+        <article class="card stack">
+            <h3>Main Info</h3>
+            <p><strong>Slug:</strong> {{ movie.slug }}</p>
+            <p><strong>Original title:</strong> {{ movie.original_title|default:"-" }}</p>
+            <p><strong>Release date:</strong> {{ movie.release_date|default:"-" }}</p>
+            <p><strong>Year:</strong> {{ movie.year|default:"-" }}</p>
+            <p><strong>Duration:</strong> {{ movie.duration_minutes|default:"-" }} min</p>
+            <p><strong>Rating:</strong> {{ movie.rating }}</p>
+        </article>
+
+        <article class="card stack">
+            <h3>Metadata</h3>
+            <p>
+                <strong>Countries:</strong>
+                {% for country in movie.countries.all %}
+                    {{ country.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    -
+                {% endfor %}
+            </p>
+            <p>
+                <strong>Languages:</strong>
+                {% for language in movie.languages.all %}
+                    {{ language.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    -
+                {% endfor %}
+            </p>
+            <p>
+                <strong>Studios:</strong>
+                {% for studio in movie.studios.all %}
+                    {{ studio.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    -
+                {% endfor %}
+            </p>
+            <p>
+                <strong>Tags:</strong>
+                {% for tag in movie.tags.all %}
+                    {{ tag.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    -
+                {% endfor %}
+            </p>
+        </article>
+    </div>
+
+    <article class="card stack">
+        <h3>Trailers</h3>
+        {% for trailer in movie.trailers.all %}
+            <p><a href="{{ trailer.url }}" target="_blank" rel="noopener">{{ trailer.title }}</a></p>
+        {% empty %}
+            <p class="muted">No trailers added.</p>
+        {% endfor %}
+    </article>
+
+    <article class="card stack">
+        <h3>Your actions</h3>
+        <div class="btn-row">
+            {% include "components/favorite_button.html" %}
+        </div>
+        <div class="stack">
+            {% include "components/watchlist_controls.html" %}
+        </div>
+    </article>
+
+    <div class="btn-row">
+        <a class="btn ghost" href="{% url 'movies:index' %}">Back to movies</a>
+        {% if user.is_staff or user.is_superuser %}
+            <a class="btn" href="{% url 'movies:edit' movie.slug %}">Edit</a>
+            <a class="btn danger" href="{% url 'movies:delete' movie.slug %}">Delete</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

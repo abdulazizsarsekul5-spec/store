@@ -1,0 +1,15 @@
+{% if user.is_authenticated %}
+    <form method="post" action="{% url 'favorites:toggle' movie.slug %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ current_path }}">
+        {% if is_favorite %}
+            <button type="submit" class="btn danger">Remove from favorites</button>
+        {% else %}
+            <button type="submit" class="btn">Add to favorites</button>
+        {% endif %}
+    </form>
+{% else %}
+    <a class="btn ghost" href="{% url 'users:login' %}?next={{ request.get_full_path|urlencode }}">
+        Login to use favorites
+    </a>
+{% endif %}

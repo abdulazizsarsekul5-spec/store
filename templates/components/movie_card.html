@@ -1,0 +1,18 @@
+<article class="card stack">
+    <div class="btn-row">
+        <h3><a href="{% url 'movies:detail' movie.slug %}">{{ movie.title }}</a></h3>
+        <span class="chip">{{ movie.year|default:"-" }}</span>
+        <span class="chip">Rating: {{ movie.rating }}</span>
+    </div>
+
+    <p class="muted">{{ movie.description|default:"No description."|truncatechars:140 }}</p>
+
+    {% include "components/movie_genres.html" with genres=movie.genres.all %}
+
+    <div class="btn-row">
+        <a class="btn ghost" href="{% url 'movies:detail' movie.slug %}">Details</a>
+        {% if user.is_staff or user.is_superuser %}
+            <a class="btn ghost" href="{% url 'movies:edit' movie.slug %}">Edit</a>
+        {% endif %}
+    </div>
+</article>

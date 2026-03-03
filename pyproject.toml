@@ -1,0 +1,46 @@
+[tool.black]
+line-length = 88
+target-version = ["py313"]
+include = "\\.pyi?$"
+exclude = """
+(
+    /(
+        \\.git
+      | \\.venv
+      | venv
+      | migrations
+      | static
+      | staticfiles
+      | media
+    )/
+)
+"""
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = [
+    "config",
+    "core",
+    "pages",
+    "products",
+    "categories",
+    "books",
+    "authors",
+    "cart",
+    "orders",
+    "users",
+    "payments",
+    "reviews",
+    "movies",
+    "genres",
+    "people",
+    "favorites",
+    "watchlist",
+    "marketing",
+    "dashboard",
+    "api",
+]
+src_paths = ["."]
+skip_gitignore = true
+skip_glob = ["*/migrations/*", "venv/*", ".venv/*", "static/*", "media/*"]

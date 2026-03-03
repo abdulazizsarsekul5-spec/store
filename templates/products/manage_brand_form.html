@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Brand form" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<section class="container py-5" style="max-width: 760px;">
+    <h1 class="mb-4">{% if object %}{% trans "Edit brand" %}{% else %}{% trans "Create brand" %}{% endif %}</h1>
+    <form method="post" class="border rounded p-4 bg-light">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="mb-3">
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<div class="text-danger small">{{ field.errors|striptags }}</div>{% endif %}
+            </div>
+        {% endfor %}
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary rounded-pill px-4">{% trans "Save" %}</button>
+            <a href="{% url 'products:manage_brands' %}" class="btn btn-outline-secondary rounded-pill px-4">{% trans "Cancel" %}</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

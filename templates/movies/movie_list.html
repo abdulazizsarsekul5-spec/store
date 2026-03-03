@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Movies{% endblock %}
+
+{% block content %}
+<section class="card stack">
+    <div class="btn-row">
+        <h1>Movies</h1>
+        <span class="muted">Found: {{ results_count }}</span>
+        {% if user.is_staff or user.is_superuser %}
+            <a class="btn" href="{% url 'movies:create' %}">Create movie</a>
+        {% endif %}
+    </div>
+
+    {% include "components/movie_filters.html" %}
+
+    {% if db_error %}
+        <p class="muted">Movie storage is temporarily unavailable. Try again later.</p>
+    {% endif %}
+
+    <div class="grid movie-grid">
+        {% for movie in movies %}
+            {% include "components/movie_card.html" with movie=movie %}
+        {% empty %}
+            <p>No movies found for current filters.</p>
+        {% endfor %}
+    </div>
+
+    {% include "components/pagination.html" %}
+</section>
+{% endblock %}

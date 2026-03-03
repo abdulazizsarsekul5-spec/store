@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n product_extras %}
+
+{% block title %}{% trans "My orders" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="mb-0">{% trans "My orders" %}</h1>
+        <a href="{% url 'products:shop' %}" class="btn btn-outline-primary">{% trans "Continue shopping" %}</a>
+    </div>
+
+    {% if orders %}
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead>
+                    <tr>
+                        <th>{% trans "Order" %}</th>
+                        <th>{% trans "Status" %}</th>
+                        <th>{% trans "Amount" %}</th>
+                        <th>{% trans "Payment" %}</th>
+                        <th>{% trans "Date" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>{{ order.slug }}</td>
+                            <td><span class="{{ order.status|status_badge }}">{{ order.get_status_display }}</span></td>
+                            <td>{{ order.total_amount|format_price:currency }}</td>
+                            <td>{% if order.payment %}{{ order.payment.get_method_display }}{% else %}-{% endif %}</td>
+                            <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include "components/pagination.html" %}
+    {% else %}
+        <div class="alert alert-info mb-0">{% trans "No orders yet." %}</div>
+    {% endif %}
+</section>
+{% endblock %}

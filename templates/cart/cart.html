@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load i18n static product_extras %}
+
+{% block title %}{% trans "Cart" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">{% trans "Cart" %}</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'products:shop' %}">{% trans "Shop" %}</a></li>
+        <li class="breadcrumb-item active text-white">{% trans "Cart" %}</li>
+    </ol>
+</div>
+
+<section class="container py-5">
+    {% if cart_items %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>{% trans "Product" %}</th>
+                        <th>{% trans "SKU" %}</th>
+                        <th>{% trans "Unit price" %}</th>
+                        <th>{% trans "Quantity" %}</th>
+                        <th>{% trans "Total" %}</th>
+                        <th class="text-end">{% trans "Actions" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'products:single_detail' item.product.slug %}">{{ item.product.name }}</a>
+                            </td>
+                            <td>{{ item.product.sku }}</td>
+                            <td>{{ item.unit_price|format_price:currency }}</td>
+                            <td style="max-width: 180px;">
+                                <form method="post" action="{% url 'cart:update_item' item.id %}" class="d-flex gap-2 align-items-center">
+                                    {% csrf_token %}
+                                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="99" class="form-control form-control-sm">
+                                    <button class="btn btn-sm btn-outline-primary" type="submit">{% trans "Update" %}</button>
+                                </form>
+                            </td>
+                            <td>{{ item.line_total|format_price:currency }}</td>
+                            <td class="text-end">
+                                <form method="post" action="{% url 'cart:remove_item' item.id %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">{% trans "Remove" %}</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row g-4 justify-content-end mt-3">
+            <div class="col-md-6 col-lg-5 col-xl-4">
+                <div class="bg-light border rounded p-4">
+                    <h4 class="mb-3">{% trans "Cart summary" %}</h4>
+                    <p class="mb-2"><strong>{% trans "Items" %}:</strong> {{ items_count }}</p>
+                    <p class="mb-3"><strong>{% trans "Subtotal" %}:</strong> {{ subtotal_display }}</p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'orders:checkout' %}" class="btn btn-primary">{% trans "Proceed to checkout" %}</a>
+                        <form method="post" action="{% url 'cart:clear' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-secondary w-100">{% trans "Clear cart" %}</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info mb-0">
+            {% trans "Your cart is empty." %}
+            <a href="{% url 'products:shop' %}" class="alert-link">{% trans "Go to shop" %}</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

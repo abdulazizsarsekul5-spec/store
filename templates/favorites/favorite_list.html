@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}My Favorites{% endblock %}
+
+{% block content %}
+<section class="card stack">
+    <h1>My Favorites</h1>
+
+    <div class="grid movie-grid">
+        {% for item in favorites %}
+            <article class="card stack">
+                <h3><a href="{% url 'movies:detail' item.movie.slug %}">{{ item.movie.title }}</a></h3>
+                <p class="muted">Added: {{ item.created_at|date:"Y-m-d H:i" }}</p>
+                <p class="muted">Year: {{ item.movie.year|default:"-" }} | Rating: {{ item.movie.rating }}</p>
+
+                <div class="btn-row">
+                    <a class="btn ghost" href="{% url 'movies:detail' item.movie.slug %}">Open</a>
+                    <form method="post" action="{% url 'favorites:toggle' item.movie.slug %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit" class="btn danger">Remove</button>
+                    </form>
+                </div>
+            </article>
+        {% empty %}
+            <p>You do not have favorite movies yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

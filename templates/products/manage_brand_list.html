@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Manage brands" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <h1 class="mb-0">{% trans "Manage brands" %}</h1>
+        <div class="d-flex gap-2">
+            <a href="{% url 'products:manage_brand_create' %}" class="btn btn-primary rounded-pill px-4">{% trans "Add brand" %}</a>
+            <a href="{% url 'products:manage_list' %}" class="btn btn-outline-secondary rounded-pill px-4">{% trans "Products" %}</a>
+        </div>
+    </div>
+
+    <form method="get" class="mb-3">
+        <div class="input-group">
+            <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="{% trans 'Search brand' %}">
+            <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
+        </div>
+    </form>
+
+    <div class="table-responsive border rounded">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>{% trans "Name" %}</th>
+                    <th>Slug</th>
+                    <th>{% trans "Products" %}</th>
+                    <th class="text-end">{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for brand in brands %}
+                    <tr>
+                        <td>{{ brand.name }}</td>
+                        <td>{{ brand.slug }}</td>
+                        <td>{{ brand.total_products }}</td>
+                        <td class="text-end">
+                            <a href="{% url 'products:manage_brand_edit' brand.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Edit" %}</a>
+                            <a href="{% url 'products:manage_brand_delete' brand.pk %}" class="btn btn-sm btn-outline-danger">{% trans "Delete" %}</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted py-4">{% trans "No brands found." %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include "components/pagination.html" %}
+</section>
+{% endblock %}

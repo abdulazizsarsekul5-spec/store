@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n product_extras %}
+
+{% block title %}{% trans "Manage products" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <h1 class="mb-0">{% trans "Manage products" %}</h1>
+        <div class="d-flex gap-2">
+            <a href="{% url 'products:manage_create' %}" class="btn btn-primary rounded-pill px-4">{% trans "Add product" %}</a>
+            <a href="{% url 'products:manage_brands' %}" class="btn btn-outline-secondary rounded-pill px-4">{% trans "Brands" %}</a>
+            <a href="{% url 'products:manage_categories' %}" class="btn btn-outline-secondary rounded-pill px-4">{% trans "Categories" %}</a>
+        </div>
+    </div>
+
+    <form method="get" class="mb-3">
+        <div class="input-group">
+            <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="{% trans 'Search by name, SKU, brand' %}">
+            <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
+        </div>
+    </form>
+
+    <div class="table-responsive border rounded">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>{% trans "Name" %}</th>
+                    <th>SKU</th>
+                    <th>{% trans "Brand" %}</th>
+                    <th>{% trans "Price" %}</th>
+                    <th>{% trans "Status" %}</th>
+                    <th class="text-end">{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                    <tr>
+                        <td><a href="{% url 'products:single_detail' product.slug %}">{{ product.name }}</a></td>
+                        <td>{{ product.sku }}</td>
+                        <td>{{ product.brand.name }}</td>
+                        <td>{{ product.price|format_price:currency }}</td>
+                        <td>{% if product.is_available %}{% trans "Available" %}{% else %}{% trans "Unavailable" %}{% endif %}</td>
+                        <td class="text-end">
+                            <a href="{% url 'products:manage_edit' product.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Edit" %}</a>
+                            <a href="{% url 'products:manage_delete' product.pk %}" class="btn btn-sm btn-outline-danger">{% trans "Delete" %}</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6" class="text-center text-muted py-4">{% trans "No products found." %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include "components/pagination.html" %}
+</section>
+{% endblock %}

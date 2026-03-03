@@ -1,0 +1,43 @@
+{% if user.is_authenticated %}
+    {% if watchlist_item %}
+        <form method="post" action="{% url 'watchlist:set_status' movie.slug %}" class="stack">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ current_path }}">
+            <p>
+                <label for="watchlist-status">Watchlist status</label>
+                <select id="watchlist-status" name="status">
+                    {% for value, label in watchlist_status_choices %}
+                        <option value="{{ value }}" {% if watchlist_item.status == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </p>
+            <button type="submit" class="btn">Update status</button>
+        </form>
+
+        <form method="post" action="{% url 'watchlist:toggle' movie.slug %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ current_path }}">
+            <button type="submit" class="btn danger">Remove from watchlist</button>
+        </form>
+    {% else %}
+        <form method="post" action="{% url 'watchlist:toggle' movie.slug %}" class="stack">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ current_path }}">
+            <p>
+                <label for="add-watchlist-status">Add to watchlist as</label>
+                <select id="add-watchlist-status" name="status">
+                    {% for value, label in watchlist_status_choices %}
+                        <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+            <button type="submit" class="btn">Add to watchlist</button>
+        </form>
+    {% endif %}
+{% else %}
+    <a class="btn ghost" href="{% url 'users:login' %}?next={{ request.get_full_path|urlencode }}">
+        Login to use watchlist
+    </a>
+{% endif %}

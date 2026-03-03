@@ -1,0 +1,42 @@
+<form method="get" class="stack">
+    <div class="filters-grid">
+        <p>
+            <label for="q">Search</label>
+            <input
+                id="q"
+                name="q"
+                type="text"
+                placeholder="Title, original title, description..."
+                value="{{ search_query }}"
+            >
+        </p>
+
+        <p>
+            <label for="genre">Genre</label>
+            <select id="genre" name="genre">
+                <option value="">All genres</option>
+                {% for genre in genres %}
+                    <option value="{{ genre.slug }}" {% if selected_genre == genre.slug %}selected{% endif %}>
+                        {{ genre.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label for="sort">Sort</label>
+            <select id="sort" name="sort">
+                {% for sort_key, sort_label in sort_options %}
+                    <option value="{{ sort_key }}" {% if selected_sort == sort_key %}selected{% endif %}>
+                        {{ sort_label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+    </div>
+
+    <div class="btn-row">
+        <button type="submit" class="btn">Apply</button>
+        <a class="btn ghost" href="{% url 'movies:index' %}">Reset</a>
+    </div>
+</form>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Single Page" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="alert alert-warning mb-0" role="alert">
+    {% trans "This legacy template has been replaced. Use the current product detail page." %}
+    <a href="{% url 'products:single' %}" class="alert-link">{% trans "Open current page" %}</a>
+  </div>
+</div>
+{% endblock %}

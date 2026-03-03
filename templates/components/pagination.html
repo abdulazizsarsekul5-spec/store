@@ -1,0 +1,28 @@
+﻿{% load i18n %}
+{% if is_paginated %}
+<nav aria-label="{% trans 'Pagination navigation' %}">
+    <ul class="pagination justify-content-center mt-4">
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">{% trans "Previous" %}</span></li>
+        {% endif %}
+
+        <li class="page-item disabled">
+            <span class="page-link">
+                {% blocktrans with page=page_obj.number pages=page_obj.paginator.num_pages %}Page {{ page }} of {{ pages }}{% endblocktrans %}
+            </span>
+        </li>
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">{% trans "Next" %}</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">{% trans "Next" %}</span></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}

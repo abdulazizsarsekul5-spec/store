@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Dashboard - TechnoHub{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h1 class="mb-4">{% trans "Dashboard" %}</h1>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="border rounded p-3 bg-light"><strong>{% trans "Products" %}:</strong> {{ total_products }}</div></div>
+        <div class="col-md-3"><div class="border rounded p-3 bg-light"><strong>{% trans "Categories" %}:</strong> {{ total_categories }}</div></div>
+        <div class="col-md-3"><div class="border rounded p-3 bg-light"><strong>{% trans "Brands" %}:</strong> {{ total_brands }}</div></div>
+        <div class="col-md-3"><div class="border rounded p-3 bg-light"><strong>{% trans "Orders" %}:</strong> {{ total_orders }}</div></div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="border rounded p-3 bg-light"><strong>{% trans "Items sold" %}:</strong> {{ total_items_sold }}</div></div>
+        <div class="col-md-3"><div class="border rounded p-3 bg-light"><strong>{% trans "Total sales" %}:</strong> {{ total_sales_display }}</div></div>
+        <div class="col-md-3"><div class="border rounded p-3 bg-light"><strong>{% trans "Stock remaining" %}:</strong> {{ total_stock }}</div></div>
+        <div class="col-md-3"><div class="border rounded p-3 bg-light"><strong>{% trans "Low stock" %}:</strong> {{ low_stock_count }}</div></div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="border rounded p-4 bg-light h-100">
+                <h2 class="h5 mb-3">{% trans "Products by category" %}</h2>
+                <ul class="mb-0">
+                    {% for item in category_stats %}
+                        <li>{{ item.name }}: {{ item.total_products }}</li>
+                    {% empty %}
+                        <li class="text-muted">{% trans "No data" %}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="border rounded p-4 bg-light h-100">
+                <h2 class="h5 mb-3">{% trans "Products by brand" %}</h2>
+                <ul class="mb-0">
+                    {% for item in brand_stats %}
+                        <li>{{ item.name }}: {{ item.total_products }}</li>
+                    {% empty %}
+                        <li class="text-muted">{% trans "No data" %}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+            <div class="border rounded p-4 bg-light h-100">
+                <h2 class="h5 mb-3">{% trans "Top selling products" %}</h2>
+                <ul class="mb-0">
+                    {% for item in top_selling_products %}
+                        <li>{{ item.name }} — {{ item.sold }}</li>
+                    {% empty %}
+                        <li class="text-muted">{% trans "No data" %}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="border rounded p-4 bg-light h-100">
+                <h2 class="h5 mb-3">{% trans "Low stock products" %}</h2>
+                <ul class="mb-0">
+                    {% for item in low_stock_products %}
+                        <li>{{ item.name }} — {{ item.stock }}</li>
+                    {% empty %}
+                        <li class="text-muted">{% trans "No data" %}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="border rounded p-4 bg-light mt-4">
+        <h2 class="h5 mb-3">{% trans "Recent orders" %}</h2>
+        <ul class="mb-0">
+            {% for order in recent_orders %}
+                <li>{{ order.slug }} - {{ order.user.username }} - {{ order.get_status_display }}</li>
+            {% empty %}
+                <li class="text-muted">{% trans "No orders yet." %}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

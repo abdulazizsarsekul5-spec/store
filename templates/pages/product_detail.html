@@ -1,0 +1,311 @@
+
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Single Product" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6 wow fadeInUp" data-wow-delay="0.1s">{% trans "Single Product" %}</h1>
+    <ol class="breadcrumb justify-content-center mb-0 wow fadeInUp" data-wow-delay="0.3s">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item"><a href="#">{% trans "Pages" %}</a></li>
+        <li class="breadcrumb-item active text-white">{% trans "Single Product" %}</li>
+    </ol>
+</div>
+
+<div class="container-fluid shop py-5">
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-5 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="input-group w-100 mx-auto d-flex mb-4">
+                    <input type="search" class="form-control p-3" placeholder="{% trans 'keywords' %}" aria-label="Search">
+                    <span class="input-group-text p-3"><i class="fa fa-search"></i></span>
+                </div>
+
+                <div class="product-categories mb-4">
+                    <h4>{% trans "Products Categories" %}</h4>
+                    <ul class="list-unstyled">
+                        <li>
+                            <div class="categories-item">
+                                <a href="{% url 'products:shop' %}?category=accessories" class="text-dark"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "Accessories" %}</a>
+                                <span>({{ category_counts.accessories|default:global_category_counts.accessories }})</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="categories-item">
+                                <a href="{% url 'products:shop' %}?category=electronics" class="text-dark"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "Electronics & Computer" %}</a>
+                                <span>({{ category_counts.electronics|default:global_category_counts.electronics }})</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="categories-item">
+                                <a href="{% url 'products:shop' %}?category=laptops" class="text-dark"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "Laptops & Desktops" %}</a>
+                                <span>({{ category_counts.laptops|default:global_category_counts.laptops }})</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="categories-item">
+                                <a href="{% url 'products:shop' %}?category=mobiles" class="text-dark"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "Mobiles & Tablets" %}</a>
+                                <span>({{ category_counts.mobiles|default:global_category_counts.mobiles }})</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="categories-item">
+                                <a href="{% url 'products:shop' %}?category=smart" class="text-dark"><i class="fas fa-apple-alt text-secondary me-2"></i>{% trans "SmartPhone & Smart TV" %}</a>
+                                <span>({{ category_counts.smart|default:global_category_counts.smart }})</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="additional-product mb-4">
+                    <h4>{% trans "Select By Color" %}</h4>
+                    <div class="additional-product-item">
+                        <input type="radio" class="me-2" id="color-single-1" name="color-single" value="gold">
+                        <label for="color-single-1" class="text-dark">Gold</label>
+                    </div>
+                    <div class="additional-product-item">
+                        <input type="radio" class="me-2" id="color-single-2" name="color-single" value="green">
+                        <label for="color-single-2" class="text-dark">Green</label>
+                    </div>
+                    <div class="additional-product-item">
+                        <input type="radio" class="me-2" id="color-single-3" name="color-single" value="white">
+                        <label for="color-single-3" class="text-dark">White</label>
+                    </div>
+                </div>
+                <div class="featured-product mb-4">
+                    <h4 class="mb-3">{% trans "Featured products" %}</h4>
+                    {% for item in featured_products %}
+                    <div class="featured-product-item">
+                        <div class="rounded me-4" style="width: 100px; height: 100px;">
+                            <img src="{% static item.image %}" class="img-fluid rounded" alt="{{ item.name }}">
+                        </div>
+                        <div>
+                            <h6 class="mb-2">{% translate item.name %}</h6>
+                            <div class="d-flex mb-2">
+                                <i class="fa fa-star text-secondary"></i>
+                                <i class="fa fa-star text-secondary"></i>
+                                <i class="fa fa-star text-secondary"></i>
+                                <i class="fa fa-star text-secondary"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                            <div class="d-flex mb-2">
+                                <h5 class="fw-bold me-2">{{ item.price_display }}</h5>
+                                <h5 class="text-danger text-decoration-line-through">{{ item.old_price_display }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <div class="d-flex justify-content-center my-4">
+                        <a href="{% url 'products:shop' %}" class="btn btn-primary px-4 py-3 rounded-pill w-100">{% trans "Shop" %}</a>
+                    </div>
+                </div>
+
+                <a href="{% url 'products:shop' %}">
+                    <div class="position-relative">
+                        <img src="{% static 'img/product-banner-2.jpg' %}" class="img-fluid w-100 rounded" alt="Banner">
+                        <div class="text-center position-absolute d-flex flex-column align-items-center justify-content-center rounded p-4" style="width: 100%; height: 100%; top: 0; right: 0; background: rgba(242, 139, 0, 0.3);">
+                            <h5 class="display-6 text-primary">{% trans "SALE" %}</h5>
+                            <h4 class="text-secondary">{% trans "Get UP To 50% Off" %}</h4>
+                            <span class="btn btn-primary rounded-pill px-4">{% trans "Shop Now" %}</span>
+                        </div>
+                    </div>
+                </a>
+
+                <div class="product-tags my-4">
+                    <h4 class="mb-3">{% trans "PRODUCT TAGS" %}</h4>
+                    <div class="product-tags-items bg-light rounded p-3">
+                        <span class="border rounded py-1 px-2 mb-2 d-inline-block">{% trans "New" %}</span>
+                        <span class="border rounded py-1 px-2 mb-2 d-inline-block">{% trans "brand" %}</span>
+                        <span class="border rounded py-1 px-2 mb-2 d-inline-block">{% trans "black" %}</span>
+                        <span class="border rounded py-1 px-2 mb-2 d-inline-block">{% trans "white" %}</span>
+                        <span class="border rounded py-1 px-2 mb-2 d-inline-block">{% trans "phone" %}</span>
+                        <span class="border rounded py-1 px-2 mb-2 d-inline-block">{% trans "camera" %}</span>
+                        <span class="border rounded py-1 px-2 mb-2 d-inline-block">{% trans "drone" %}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7 col-xl-9 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="row g-4 single-product">
+                    <div class="col-xl-6">
+                        <div class="single-carousel owl-carousel">
+                            {% for item in gallery_products %}
+                            <div class="single-item" data-dot="&lt;img class='img-fluid' src='{% static item.image %}' alt='{{ item.name }}'&gt;">
+                                <div class="single-inner bg-light rounded">
+                                    <img src="{% static item.image %}" class="img-fluid rounded" alt="{{ item.name }}">
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="col-xl-6">
+                        <h4 class="fw-bold mb-3">{% translate product.name %}</h4>
+                        <p class="mb-3">{{ ui.category }}: {% translate product.category_label %}</p>
+                        <h5 class="fw-bold mb-3">{{ product.price_display }} <span class="text-danger text-decoration-line-through ms-2">{{ product.old_price_display }}</span></h5>
+
+                        <div class="d-flex mb-4">
+                            <i class="fa fa-star text-secondary"></i>
+                            <i class="fa fa-star text-secondary"></i>
+                            <i class="fa fa-star text-secondary"></i>
+                            <i class="fa fa-star text-secondary"></i>
+                            <i class="fa fa-star"></i>
+                        </div>
+                        <div class="mb-3">
+                            <span class="btn btn-primary d-inline-block rounded text-white py-1 px-4 me-2"><i class="fab fa-facebook-f me-1"></i>{{ ui.share }}</span>
+                            <span class="btn btn-secondary d-inline-block rounded text-white py-1 px-4 ms-2"><i class="fab fa-twitter ms-1"></i>{{ ui.share }}</span>
+                        </div>
+
+                        <div class="d-flex flex-column mb-3">
+                            <small>{{ ui.sku }}: {{ product.sku }}</small>
+                            <small>{{ ui.available }}: <strong class="text-primary">{{ product.stock }} {{ ui.items_in_stock }}</strong></small>
+                        </div>
+
+                        <p class="mb-4">{{ ui.description_1 }}</p>
+                        <p class="mb-4">{{ ui.description_2 }}</p>
+
+                        <div class="input-group quantity mb-5" style="width: 100px;">
+                            <div class="input-group-btn">
+                                <button class="btn btn-sm btn-minus rounded-circle bg-light border" type="button">
+                                    <i class="fa fa-minus"></i>
+                                </button>
+                            </div>
+                            <input type="text" class="form-control form-control-sm text-center border-0" value="1">
+                            <div class="input-group-btn">
+                                <button class="btn btn-sm btn-plus rounded-circle bg-light border" type="button">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <a href="{% url 'cart:cart' %}" class="btn btn-primary border border-secondary rounded-pill px-4 py-2 mb-4 text-primary"><i class="fa fa-shopping-bag me-2 text-white"></i>{% trans "Add To Cart" %}</a>
+                    </div>
+
+                    <div class="col-lg-12">
+                        <nav>
+                            <div class="nav nav-tabs mb-3">
+                                <button class="nav-link active border-white border-bottom-0" type="button" role="tab" id="nav-about-tab" data-bs-toggle="tab" data-bs-target="#nav-about" aria-controls="nav-about" aria-selected="true">{{ ui.description }}</button>
+                                <button class="nav-link border-white border-bottom-0" type="button" role="tab" id="nav-reviews-tab" data-bs-toggle="tab" data-bs-target="#nav-reviews" aria-controls="nav-reviews" aria-selected="false">{{ ui.reviews }}</button>
+                            </div>
+                        </nav>
+
+                        <div class="tab-content mb-5">
+                            <div class="tab-pane active" id="nav-about" role="tabpanel" aria-labelledby="nav-about-tab">
+                                <p>{{ ui.description_1 }}</p>
+                                <p class="mb-0">{{ ui.description_2 }}</p>
+                            </div>
+
+                            <div class="tab-pane" id="nav-reviews" role="tabpanel" aria-labelledby="nav-reviews-tab">
+                                <div class="d-flex">
+                                    <img src="{% static 'img/avatar.jpg' %}" class="img-fluid rounded-circle p-3" style="width: 100px; height: 100px;" alt="User avatar">
+                                    <div>
+                                        <p class="mb-2" style="font-size: 14px;">April 12, 2024</p>
+                                        <div class="d-flex justify-content-between">
+                                            <h5>Jason Smith</h5>
+                                            <div class="d-flex mb-3">
+                                                <i class="fa fa-star text-secondary"></i>
+                                                <i class="fa fa-star text-secondary"></i>
+                                                <i class="fa fa-star text-secondary"></i>
+                                                <i class="fa fa-star text-secondary"></i>
+                                                <i class="fa fa-star"></i>
+                                            </div>
+                                        </div>
+                                        <p class="mb-0">Great build quality and fast delivery.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="#">
+                        <h4 class="mb-5 fw-bold">{{ ui.leave_reply }}</h4>
+                        <div class="row g-4">
+                            <div class="col-lg-6">
+                                <div class="border-bottom rounded">
+                                    <input type="text" class="form-control border-0 me-4" placeholder="{{ ui.your_name }}">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="border-bottom rounded">
+                                    <input type="email" class="form-control border-0" placeholder="{{ ui.your_email }}">
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="border-bottom rounded my-4">
+                                    <textarea class="form-control border-0" cols="30" rows="8" placeholder="{{ ui.your_review }}" spellcheck="false"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="d-flex justify-content-between py-3 mb-5">
+                                    <div class="d-flex align-items-center">
+                                        <p class="mb-0 me-3">{{ ui.please_rate }}</p>
+                                        <div class="d-flex align-items-center" style="font-size: 12px;">
+                                            <i class="fa fa-star text-muted"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="btn btn-primary border border-secondary text-primary rounded-pill px-4 py-3">{{ ui.post_comment }}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid related-product">
+    <div class="container">
+        <div class="mx-auto text-center pb-5" style="max-width: 700px;">
+            <h4 class="text-primary mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius wow fadeInUp" data-wow-delay="0.1s">{% trans "Related Products" %}</h4>
+            <p class="wow fadeInUp" data-wow-delay="0.2s">{{ ui.related_subtitle }}</p>
+        </div>
+
+        <div class="related-carousel owl-carousel pt-4">
+            {% for item in related_products %}
+            <div class="related-item rounded">
+                <div class="related-item-inner border rounded">
+                    <div class="related-item-inner-item">
+                        <img src="{% static item.image %}" class="img-fluid w-100 rounded-top" alt="{{ item.name }}">
+                        {% if item.badge %}
+                        <div class="related-new">{% translate item.badge %}</div>
+                        {% endif %}
+                        <div class="related-details">
+                            <a href="{% url 'products:single' %}?id={{ item.id }}"><i class="fa fa-eye fa-1x"></i></a>
+                        </div>
+                    </div>
+                    <div class="text-center rounded-bottom p-4">
+                        <a href="{% url 'products:shop' %}?category={{ item.category }}" class="d-block mb-2">{% translate item.category_label %}</a>
+                        <a href="{% url 'products:single' %}?id={{ item.id }}" class="d-block h4">{% translate item.name %}</a>
+                        <del class="me-2 fs-5">{{ item.old_price_display }}</del>
+                        <span class="text-primary fs-5">{{ item.price_display }}</span>
+                    </div>
+                </div>
+                <div class="related-item-add border border-top-0 rounded-bottom text-center p-4 pt-0">
+                    <a href="{% url 'cart:cart' %}" class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"><i class="fas fa-shopping-cart me-2"></i>{% trans "Add To Cart" %}</a>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex">
+                            <i class="fas fa-star text-primary"></i>
+                            <i class="fas fa-star text-primary"></i>
+                            <i class="fas fa-star text-primary"></i>
+                            <i class="fas fa-star text-primary"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="d-flex">
+                            <a href="#" class="text-primary d-flex align-items-center justify-content-center me-3"><span class="rounded-circle btn-sm-square border"><i class="fas fa-random"></i></span></a>
+                            <a href="#" class="text-primary d-flex align-items-center justify-content-center me-0"><span class="rounded-circle btn-sm-square border"><i class="fas fa-heart"></i></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

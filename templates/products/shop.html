@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Shop" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">{% trans "Shop" %}</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item active text-white">{% trans "Shop" %}</li>
+    </ol>
+</div>
+
+<div class="container-fluid shop py-5">
+    <div class="container py-5">
+        <div class="row g-4">
+            <aside class="col-lg-3">
+                <form method="get" action="{% url 'products:shop' %}" class="border rounded p-3 bg-light">
+                    <div class="input-group mb-3 position-relative">
+                        <input type="search" class="form-control" name="q" id="shopSearchInput" value="{{ filters.q }}" placeholder="{% trans 'Search products' %}" autocomplete="off">
+                        <button class="btn btn-primary" type="submit"><i class="fa fa-search"></i></button>
+                        <div id="autocompleteBox" class="list-group position-absolute w-100" style="top: 100%; z-index: 10;"></div>
+                    </div>
+
+                    <h5 class="mb-2">{% trans "Categories" %}</h5>
+                    <div class="mb-3">
+                        <a class="d-block mb-1 {% if not filters.category %}fw-bold text-primary{% endif %}" href="{% url 'products:shop' %}?q={{ filters.q|urlencode }}&brand={{ filters.brand|urlencode }}&color={{ filters.color|urlencode }}&sort={{ filters.sort|urlencode }}&min_price={{ filters.min_price|urlencode }}&max_price={{ filters.max_price|urlencode }}">{% trans "All" %}</a>
+                        {% for item in category_counts %}
+                            <a class="d-flex justify-content-between mb-1 {% if filters.category == item.slug %}fw-bold text-primary{% endif %}" href="{% url 'products:shop' %}?q={{ filters.q|urlencode }}&category={{ item.slug|urlencode }}&brand={{ filters.brand|urlencode }}&color={{ filters.color|urlencode }}&sort={{ filters.sort|urlencode }}&min_price={{ filters.min_price|urlencode }}&max_price={{ filters.max_price|urlencode }}">
+                                <span>{{ item.name }}</span>
+                                <span>({{ item.total }})</span>
+                            </a>
+                        {% empty %}
+                            <p class="text-muted mb-0">{% trans "No categories" %}</p>
+                        {% endfor %}
+                    </div>
+
+                    <h5 class="mb-2">{% trans "Brands" %}</h5>
+                    <div class="mb-3">
+                        <a class="d-block mb-1 {% if not filters.brand %}fw-bold text-primary{% endif %}" href="{% url 'products:shop' %}?q={{ filters.q|urlencode }}&category={{ filters.category|urlencode }}&color={{ filters.color|urlencode }}&sort={{ filters.sort|urlencode }}&min_price={{ filters.min_price|urlencode }}&max_price={{ filters.max_price|urlencode }}">{% trans "All" %}</a>
+                        {% for item in brand_counts %}
+                            <a class="d-flex justify-content-between mb-1 {% if filters.brand == item.slug %}fw-bold text-primary{% endif %}" href="{% url 'products:shop' %}?q={{ filters.q|urlencode }}&category={{ filters.category|urlencode }}&brand={{ item.slug|urlencode }}&color={{ filters.color|urlencode }}&sort={{ filters.sort|urlencode }}&min_price={{ filters.min_price|urlencode }}&max_price={{ filters.max_price|urlencode }}">
+                                <span>{{ item.name }}</span>
+                                <span>({{ item.total }})</span>
+                            </a>
+                        {% empty %}
+                            <p class="text-muted mb-0">{% trans "No brands" %}</p>
+                        {% endfor %}
+                    </div>
+
+                    <h5 class="mb-2">{% trans "Color" %}</h5>
+                    <select class="form-select mb-3" name="color">
+                        <option value="">{% trans "All colors" %}</option>
+                        <option value="gold" {% if filters.color == 'gold' %}selected{% endif %}>{% trans "Gold" %} ({{ color_counts.gold|default:0 }})</option>
+                        <option value="green" {% if filters.color == 'green' %}selected{% endif %}>{% trans "Green" %} ({{ color_counts.green|default:0 }})</option>
+                        <option value="white" {% if filters.color == 'white' %}selected{% endif %}>{% trans "White" %} ({{ color_counts.white|default:0 }})</option>
+                        <option value="black" {% if filters.color == 'black' %}selected{% endif %}>{% trans "Black" %} ({{ color_counts.black|default:0 }})</option>
+                    </select>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label" for="id_min_price">{% trans "Min price" %}</label>
+                            <input class="form-control" id="id_min_price" type="number" name="min_price" step="0.01" value="{{ filters.min_price }}">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="id_max_price">{% trans "Max price" %}</label>
+                            <input class="form-control" id="id_max_price" type="number" name="max_price" step="0.01" value="{{ filters.max_price }}">
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="category" value="{{ filters.category }}">
+                    <input type="hidden" name="brand" value="{{ filters.brand }}">
+                    <button type="submit" class="btn btn-primary w-100 mb-2">{% trans "Apply filters" %}</button>
+                    <a href="{% url 'products:shop' %}" class="btn btn-outline-secondary w-100">{% trans "Reset" %}</a>
+                </form>
+            </aside>
+
+            <section class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <p class="mb-0 text-muted">{% blocktrans with count=total_products %}Found: {{ count }} products{% endblocktrans %}</p>
+                    <form method="get" action="{% url 'products:shop' %}" class="d-flex gap-2 align-items-center">
+                        <input type="hidden" name="q" value="{{ filters.q }}">
+                        <input type="hidden" name="category" value="{{ filters.category }}">
+                        <input type="hidden" name="brand" value="{{ filters.brand }}">
+                        <input type="hidden" name="color" value="{{ filters.color }}">
+                        <input type="hidden" name="min_price" value="{{ filters.min_price }}">
+                        <input type="hidden" name="max_price" value="{{ filters.max_price }}">
+                        <label for="sortSelect" class="me-1">{% trans "Sort" %}</label>
+                        <select class="form-select" name="sort" id="sortSelect" onchange="this.form.submit()">
+                            {% for option in sort_options %}
+                                <option value="{{ option.key }}" {% if filters.sort == option.key %}selected{% endif %}>{{ option.label }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </div>
+
+                <div class="row g-4">
+                    {% for product in products %}
+                        <div class="col-md-6 col-lg-4">
+                            {% include "components/product_card.html" with product=product %}
+                        </div>
+                    {% empty %}
+                        <div class="col-12"><div class="alert alert-warning mb-0">{% trans "No products found for current filters." %}</div></div>
+                    {% endfor %}
+                </div>
+
+                {% include "components/pagination.html" %}
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    var input = document.getElementById("shopSearchInput");
+    var box = document.getElementById("autocompleteBox");
+    if (!input || !box) return;
+
+    var closeBox = function () {
+        box.innerHTML = "";
+        box.classList.remove("show");
+    };
+
+    input.addEventListener("input", function () {
+        var q = input.value.trim();
+        if (q.length < 2) {
+            closeBox();
+            return;
+        }
+        fetch("{% url 'products:autocomplete' %}?q=" + encodeURIComponent(q))
+            .then(function (response) { return response.json(); })
+            .then(function (data) {
+                box.innerHTML = "";
+                var items = data && data.results ? data.results : [];
+                if (!items.length) {
+                    closeBox();
+                    return;
+                }
+                items.forEach(function (item) {
+                    var link = document.createElement("a");
+                    link.className = "list-group-item list-group-item-action";
+                    link.href = item.url;
+                    link.textContent = item.name;
+                    box.appendChild(link);
+                });
+                box.classList.add("show");
+            })
+            .catch(closeBox);
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!box.contains(event.target) && event.target !== input) closeBox();
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "API" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <h1 class="mb-4">{% trans "API" %}</h1>
+    <p class="text-muted">
+        {% trans "API status endpoint:" %}
+        <a href="{% url 'api:status' %}">{% url 'api:status' %}</a>
+    </p>
+    <ul>
+        <li><a href="/api/products/">/api/products/</a></li>
+        <li><a href="/api/brands/">/api/brands/</a></li>
+        <li><a href="/api/categories/">/api/categories/</a></li>
+        <li><a href="/api/product-reviews/">/api/product-reviews/</a></li>
+        <li><a href="/api/orders/">/api/orders/</a></li>
+        <li><a href="/api/movies/">/api/movies/</a></li>
+        <li><a href="/api/genres/">/api/genres/</a></li>
+        <li><a href="/api/people/">/api/people/</a></li>
+        <li><a href="/api/reviews/">/api/reviews/</a></li>
+        <li><a href="/api/countries/">/api/countries/</a></li>
+        <li><a href="/api/languages/">/api/languages/</a></li>
+    </ul>
+</section>
+{% endblock %}

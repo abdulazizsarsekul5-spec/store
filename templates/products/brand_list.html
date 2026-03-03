@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Brands" %} - TechnoHub{% endblock %}
+
+{% block content %}
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">{% trans "Brands" %}</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'products:shop' %}">{% trans "Shop" %}</a></li>
+        <li class="breadcrumb-item active text-white">{% trans "Brands" %}</li>
+    </ol>
+</div>
+
+<section class="container py-5">
+    <form method="get" class="d-flex gap-2 mb-4" style="max-width: 520px;">
+        <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="{% trans 'Search brand' %}">
+        <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
+        {% if query %}
+            <a href="{% url 'products:brands' %}" class="btn btn-outline-secondary">{% trans "Reset" %}</a>
+        {% endif %}
+    </form>
+
+    <div class="row g-3">
+        {% for brand in brands %}
+            <div class="col-md-6 col-lg-4">
+                <div class="border rounded p-3 h-100 bg-light">
+                    <h5 class="mb-2">{{ brand.name }}</h5>
+                    <p class="text-muted mb-3">
+                        {% blocktrans with count=brand.total_products %}Products: {{ count }}{% endblocktrans %}
+                    </p>
+                    <a href="{% url 'products:shop' %}?brand={{ brand.slug }}" class="btn btn-sm btn-primary">{% trans "View products" %}</a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-warning mb-0">{% trans "No brands found." %}</div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% include "components/pagination.html" %}
+</section>
+{% endblock %}
